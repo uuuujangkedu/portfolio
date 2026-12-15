@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090e17"/>
+      <stop offset="100%" stop-color="#0e1d29"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="980" cy="150" r="240" fill="#22d3ee" opacity="0.1"/>
+  <circle cx="200" cy="640" r="220" fill="#10b981" opacity="0.09"/>
+
+  <rect x="76" y="64" width="1048" height="622" rx="18" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <text x="122" y="144" fill="#5eead4" font-family="ui-monospace, monospace" font-size="14" font-weight="700">RESTFUL API · NODE.JS + EXPRESS + POSTGRESQL</text>
+  <text x="122" y="192" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="38" font-weight="800">OpenJob RESTful API v2</text>
+  <text x="122" y="224" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="16">Backend job marketplace: autentikasi JWT, lowongan &amp; lamaran, validasi skema, dan automated tests.</text>
+
+  <!-- Endpoint rows -->
+  <rect x="122" y="264" width="956" height="64" rx="12" fill="#111c33" stroke="#1e3150"/>
+  <rect x="144" y="280" width="74" height="32" rx="6" fill="#0ea5e9" opacity="0.2"/><text x="181" y="301" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="13" font-weight="700">POST</text>
+  <text x="240" y="301" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="15">/api/v2/auth/login</text>
+  <text x="1050" y="301" text-anchor="end" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">JWT Auth &amp; Refresh Token</text>
+
+  <rect x="122" y="344" width="956" height="64" rx="12" fill="#111c33" stroke="#1e3150"/>
+  <rect x="144" y="360" width="74" height="32" rx="6" fill="#22c55e" opacity="0.2"/><text x="181" y="381" text-anchor="middle" fill="#4ade80" font-family="ui-monospace, monospace" font-size="13" font-weight="700">GET</text>
+  <text x="240" y="381" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="15">/api/v2/jobs?location=jakarta&amp;remote=true</text>
+  <text x="1050" y="381" text-anchor="end" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Pagination &amp; Filter</text>
+
+  <rect x="122" y="424" width="956" height="64" rx="12" fill="#111c33" stroke="#1e3150"/>
+  <rect x="144" y="440" width="74" height="32" rx="6" fill="#0ea5e9" opacity="0.2"/><text x="181" y="461" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="13" font-weight="700">POST</text>
+  <text x="240" y="461" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="15">/api/v2/jobs/:id/applications</text>
+  <text x="1050" y="461" text-anchor="end" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Role Guard &amp; Validation</text>
+
+  <rect x="122" y="504" width="956" height="64" rx="12" fill="#111c33" stroke="#1e3150"/>
+  <rect x="144" y="520" width="74" height="32" rx="6" fill="#a855f7" opacity="0.22"/><text x="181" y="541" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="13" font-weight="700">TEST</text>
+  <text x="240" y="541" fill="#5eead4" font-family="ui-monospace, monospace" font-size="15">Automated integration &amp; endpoint test suite</text>
+  <text x="1050" y="541" text-anchor="end" fill="#4ade80" font-family="ui-monospace, monospace" font-size="13">PASS</text>
+
+  <rect x="122" y="604" width="96" height="34" rx="17" fill="#1e293b"/><text x="170" y="626" text-anchor="middle" fill="#5eead4" font-family="system-ui, sans-serif" font-size="13">Node.js</text>
+  <rect x="230" y="604" width="96" height="34" rx="17" fill="#1e293b"/><text x="278" y="626" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">Express</text>
+  <rect x="338" y="604" width="112" height="34" rx="17" fill="#1e293b"/><text x="394" y="626" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">PostgreSQL</text>
+</svg>

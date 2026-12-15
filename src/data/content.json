@@ -1,11 +1,11 @@
 {
   "seo": {
-    "title": "Muhammad Riszki Fadhillah — Full-Stack Developer"
+    "title": "Riszki Fadhillah"
   },
   "loader": {
     "initials": "MRF",
-    "marqueeWords": ["Full Stack Developer", "Software Engineer"],
-    "speed": "Normal"
+    "marqueeWords": ["AI Orchestrator"],
+    "speed": "Cepat"
   },
   "navbar": {
     "initials": "MRF",
@@ -16,107 +16,227 @@
       { "label": "WORKS", "href": "#work" },
       { "label": "CERTS", "href": "#certificates" },
       { "label": "SKILLS", "href": "#skills" },
-      { "label": "CONTACT", "href": "#contact" }
+      { "label": "CONTACTS", "href": "#contact" }
     ]
   },
   "landing": {
     "greeting": "Hello! I'm",
-    "firstName": "MUHAMMAD RISZKI",
-    "lastName": "FADHILLAH",
-    "roleIntro": "Full-Stack &",
-    "rolePrimary": "Web",
-    "roleSecondary": "Backend",
-    "photo": "",
-    "backPhoto": "",
-    "cardFrontTag": "Web"
+    "firstName": "MUHAMMAD ",
+    "lastName": "RISZKI FADHILLAH",
+    "roleIntro": "AI Orchestrator",
+    "rolePrimary": "Mobile Web ",
+    "roleSecondary": "Web",
+    "photo": "https://vzvlyzhgbcwmyhazrkpx.supabase.co/storage/v1/object/public/images/1795544973425-IMG-0536.jpg",
+    "backPhoto": "https://vzvlyzhgbcwmyhazrkpx.supabase.co/storage/v1/object/public/images/1795544997527-vidgap-com-ris-.zki.jpg",
+    "cardFrontTag": "AI Orchestrator",
+    "cardHint": "",
+    "cardBackTag": ""
   },
   "about": {
     "title": "About Me",
-    "paragraph": "I am Muhammad Riszki Fadhillah — a full-stack developer based in Jakarta, studying at University of Darma Persada. I build web applications and REST APIs with JavaScript, TypeScript, PHP, and Python: from Laravel dashboards to Express and Node.js services backed by MySQL or MongoDB. I like turning real problems, like small-business (UMKM) platforms, into working products end to end. Currently open to work — onsite in Jakarta or remote."
+    "paragraph": "I am Muhammad Riszki Fadhillah — an AI Orchestrator & Full-Stack Developer based in Jakarta, studying at University of Darma Persada. I ship end-to-end web apps, PWAs, and REST APIs with TypeScript, React, SvelteKit, Laravel, Node.js, and Rust backed by MySQL, PostgreSQL, or Supabase. From university archive workflows (SADAR) and mobile-first workshop trackers (BengkelCatat) to team shift-scheduling PWAs and Strava-connected coaching tools, I turn real operational problems into live products deployed on self-managed Linux VPS. Currently open to work — onsite in Jakarta or remote."
   },
   "whatIDo": [
     {
       "title": "WEB DEVELOPMENT",
-      "subtitle": "Full-Stack Web Applications",
-      "description": "I build complete web apps — from Laravel and React front ends to the database behind them — for small businesses, dashboards, and internal tools.",
+      "subtitle": "Full-Stack Web Apps & PWAs",
+      "description": "I build complete web apps and installable PWAs — from Laravel, React, and SvelteKit front ends to production VPS deployment with Caddy auto-HTTPS — tailored for campuses, small businesses, and daily workflows.",
       "tags": [
         "React & TypeScript",
+        "SvelteKit & PWA",
         "Laravel & Blade",
-        "Express",
-        "Responsive UI",
-        "Tailwind / CSS",
-        "Git & deployment"
+        "Inertia.js",
+        "Tailwind CSS",
+        "VPS & Caddy"
       ]
     },
     {
       "title": "API & DATA",
       "subtitle": "Backend Services that Hold Up",
-      "description": "The part users never see: REST endpoints, authentication, data models, validation, and tests — built on Node.js, PHP, or Python depending on the job.",
+      "description": "The part users never see: multi-tenant access control, OAuth integrations (Google, Strava), REST APIs, PDF generation, and automated tests — built on Node.js, Laravel/PHP, or Rust depending on the job.",
       "tags": [
-        "Node.js",
-        "Express",
-        "PHP & Laravel",
-        "Python",
+        "Node.js & Express",
+        "Rust (laravel-rust)",
+        "PHP & Laravel 13",
+        "Supabase & RLS",
         "MySQL & PostgreSQL",
-        "MongoDB",
-        "REST API design"
+        "OAuth & REST API"
       ]
     }
   ],
   "career": [
     {
-      "role": "Full-Stack Developer",
-      "company": "DAYA UMKM · tikum.web.id",
-      "period": "NOW",
-      "description": "Building a UMKM (small business) platform with Laravel and Blade — store profiles, product catalogs, and dashboards for local sellers."
+      "role": "AI Orchestrator & Full-Stack Developer",
+      "company": "Freelance · rilah.site",
+      "period": "present",
+      "description": "Directing AI-assisted engineering workflows to ship and operate live production web apps on Linux VPS: SADAR (university archive & digital letter system), BengkelCatat (Rust + Inertia/React workshop service tracker), Jadwal Shift (SvelteKit + Supabase PWA), Strava Coach PWA, and UMKM platforms."
     },
     {
       "role": "Backend Developer",
-      "company": "OpenJob RESTful API",
+      "company": "Freelance",
       "period": "2025",
-      "description": "Designed and shipped a job marketplace REST API on Node.js and Express: authentication, job and application endpoints, request validation, and automated tests."
-    },
-    {
-      "role": "Mobile & AI Coursework",
-      "company": "Darma Persada University",
-      "period": "2024–26",
-      "description": "Flutter mobile app project and an AI-based security project in Python, alongside core computer science coursework."
+      "description": "Designed and shipped the OpenJob job marketplace RESTful API on Node.js, Express, and PostgreSQL with JWT authentication, job/application workflows, request validation, and automated integration tests."
     }
   ],
   "work": [
     {
-      "title": "DAYA UMKM",
-      "category": "UMKM Platform",
-      "tools": "Laravel, Blade, PHP, MySQL",
-      "image": "/images/placeholder.webp",
-      "link": "https://github.com/uuuujangkedu/DAYA-UMKM"
+      "title": "SADAR — Digital Archive System",
+      "category": "Academic Letter & Archive System",
+      "tools": "Laravel 13, PHP, MySQL, Blade, Tailwind CSS, Alpine.js, DomPDF, Google OAuth, Digital Signature",
+      "image": "/images/projects/sadar.svg",
+      "link": "https://sadar.rilah.site"
+    },
+    {
+      "title": "BengkelCatat",
+      "category": "Mobile-First Workshop Service Tracker",
+      "tools": "Rust (laravel-rust), MySQL, Inertia v3, React, TypeScript, Tailwind CSS v4, WhatsApp Reminders",
+      "image": "/images/projects/bengkelcatat.svg",
+      "link": "https://bengkel.rilah.site"
+    },
+    {
+      "title": "Jadwal Shift",
+      "category": "Team Shift Scheduler & Attendance PWA",
+      "tools": "SvelteKit, Svelte 5, TypeScript, Supabase, ExcelJS, jsPDF, Offline PWA",
+      "image": "/images/projects/jadwal-shift.svg",
+      "link": "https://jadwalbsi.rilah.site"
+    },
+    {
+      "title": "Strava Coach (Personal Trainer)",
+      "category": "Strava-Integrated Fitness PWA",
+      "tools": "Node.js, JavaScript, Strava OAuth API, Weekly Progress & Workout Recommendations, PWA",
+      "image": "/images/projects/strava-coach.svg",
+      "link": "https://coach.rilah.site"
+    },
+    {
+      "title": "Creator Monitor",
+      "category": "AI Studio Gallery & Live VPS Monitor",
+      "tools": "Node.js, Vanilla JS, Calm Editorial UI, Interactive Preview Dialogs, Live VPS Telemetry",
+      "image": "/images/projects/creator-monitor.svg",
+      "link": "https://creator.rilah.site"
     },
     {
       "title": "Titik UMKM",
-      "category": "Small Business Directory",
-      "tools": "Laravel, Blade, Database Design",
-      "image": "/images/placeholder.webp",
+      "category": "UMKM Platform",
+      "tools": "Laravel, Blade, PHP, MySQL",
+      "image": "https://vzvlyzhgbcwmyhazrkpx.supabase.co/storage/v1/object/public/images/1795008056098-Cuplikan-layar-2026-10-29-090058.jpg",
       "link": "https://github.com/uuuujangkedu/Titik-UMKM"
     },
     {
-      "title": "OpenJob API",
-      "category": "RESTful API for Job Marketplace",
-      "tools": "Node.js, Express, PostgreSQL, Automated Tests",
-      "image": "/images/placeholder.webp",
+      "title": "OpenJob RESTful API",
+      "category": "Job Marketplace Backend API",
+      "tools": "Node.js, Express, PostgreSQL, JWT Auth, Request Validation, Automated Tests",
+      "image": "/images/projects/openjob-api.svg",
       "link": "https://github.com/uuuujangkedu/Projek-akhir-OpenJob-RESTful-API-Versi-2"
-    },
-    {
-      "title": "Mobile Computing",
-      "category": "Flutter Mobile Application",
-      "tools": "Dart, Flutter, Mobile UI",
-      "image": "/images/placeholder.webp",
-      "link": "https://github.com/uuuujangkedu/UAS_MOBILE-COMPUTING"
     }
   ],
-  "certificates": [],
+  "certificates": [
+    {
+      "title": "Memulai Dasar Pemrograman untuk Menjadi Pengembang Software",
+      "issuer": "dicoding",
+      "year": "2026",
+      "image": "https://vzvlyzhgbcwmyhazrkpx.supabase.co/storage/v1/object/public/images/1794839793855-Cuplikan-layar-2026-11-16-213604.jpg",
+      "url": "https://www.dicoding.com/certificates/MEPJM5MOJP3V"
+    },
+    {
+      "title": "Pengenalan ke Logika Pemrograman (Programming Logic 101)",
+      "issuer": "dicoding",
+      "year": "2026",
+      "image": "https://vzvlyzhgbcwmyhazrkpx.supabase.co/storage/v1/object/public/images/1794839943539-Cuplikan-layar-2026-11-16-213853.jpg",
+      "url": "https://www.dicoding.com/certificates/NVP7WGR64ZR0"
+    },
+    {
+      "title": "Belajar Dasar Git dengan GitHub",
+      "issuer": "dicoding",
+      "year": "2026",
+      "image": "https://vzvlyzhgbcwmyhazrkpx.supabase.co/storage/v1/object/public/images/1794840032398-Cuplikan-layar-2026-11-16-214024.jpg",
+      "url": "https://www.dicoding.com/certificates/N9ZO09YY8XG5"
+    },
+    {
+      "title": "Belajar Dasar AI",
+      "issuer": "dicoding",
+      "year": "2026",
+      "image": "https://vzvlyzhgbcwmyhazrkpx.supabase.co/storage/v1/object/public/images/1794840070854-Cuplikan-layar-2026-11-16-214100.jpg",
+      "url": "https://www.dicoding.com/certificates/53XEMWDO0PRN"
+    },
+    {
+      "title": "Belajar Dasar Pemrograman Web",
+      "issuer": "dicoding",
+      "year": "2026",
+      "image": "https://vzvlyzhgbcwmyhazrkpx.supabase.co/storage/v1/object/public/images/1794840123649-Cuplikan-layar-2026-11-16-214156.jpg",
+      "url": "https://www.dicoding.com/certificates/EYX4O9RQWXDL"
+    },
+    {
+      "title": "Belajar Dasar Pemrograman JavaScript",
+      "issuer": "dicoding",
+      "year": "2026",
+      "image": "https://vzvlyzhgbcwmyhazrkpx.supabase.co/storage/v1/object/public/images/1794840177235-Cuplikan-layar-2026-11-16-214249.jpg",
+      "url": "https://www.dicoding.com/certificates/JMZVL9O4OXN9"
+    },
+    {
+      "title": "Belajar Membuat Front-End Web untuk Pemula",
+      "issuer": "dicoding",
+      "year": "2026",
+      "image": "https://vzvlyzhgbcwmyhazrkpx.supabase.co/storage/v1/object/public/images/1794840236619-Cuplikan-layar-2026-11-16-214338.jpg",
+      "url": "https://www.dicoding.com/certificates/81P2KV5JOXOY"
+    },
+    {
+      "title": "Belajar Membuat Aplikasi Web dengan React",
+      "issuer": "dicoding",
+      "year": "2026",
+      "image": "https://vzvlyzhgbcwmyhazrkpx.supabase.co/storage/v1/object/public/images/1794840311254-Cuplikan-layar-2026-11-16-214504.jpg",
+      "url": "https://www.dicoding.com/certificates/1OP872421ZQK"
+    },
+    {
+      "title": "Belajar Fundamental Aplikasi Web dengan React",
+      "issuer": "dicoding",
+      "year": "2026",
+      "image": "https://vzvlyzhgbcwmyhazrkpx.supabase.co/storage/v1/object/public/images/1794840413659-Cuplikan-layar-2026-11-16-214644.jpg",
+      "url": "https://www.dicoding.com/certificates/2VX3VK4K4PYQ"
+    },
+    {
+      "title": "Belajar Back-End Pemula dengan JavaScript",
+      "issuer": "dicoding",
+      "year": "2026",
+      "image": "https://vzvlyzhgbcwmyhazrkpx.supabase.co/storage/v1/object/public/images/1794840488659-Cuplikan-layar-2026-11-16-214758.jpg",
+      "url": "https://www.dicoding.com/certificates/81P2KL4LOXOY"
+    },
+    {
+      "title": "Belajar Fundamental Back-End dengan JavaScript",
+      "issuer": "dicoding",
+      "year": "2026",
+      "image": "https://vzvlyzhgbcwmyhazrkpx.supabase.co/storage/v1/object/public/images/1794840554565-Cuplikan-layar-2026-11-16-214905.jpg",
+      "url": "https://www.dicoding.com/certificates/53XEMDQD9PRN"
+    }
+  ],
   "skills": {
-    "title": "My Skills",
-    "items": []
+    "title": "SKILLS",
+    "items": [
+      {
+        "name": "AI Orchestrating",
+        "level": "Advanced",
+        "description": "Directing AI coding agents, specs, and verification workflows to build and ship production software end to end."
+      },
+      {
+        "name": "Full-Stack Web & PWA",
+        "level": "Advanced",
+        "description": "React, TypeScript, SvelteKit 5, Laravel 13, Blade, Inertia.js, and Tailwind CSS for responsive web apps and mobile-first PWAs."
+      },
+      {
+        "name": "Backend, APIs & Rust",
+        "level": "Intermediate",
+        "description": "Node.js, Express, PHP/Laravel, and Rust (laravel-rust) with OAuth integrations (Google, Strava), PDF generation, and automated testing."
+      },
+      {
+        "name": "Databases & Supabase",
+        "level": "Intermediate",
+        "description": "MySQL, PostgreSQL, and Supabase (Auth, Storage, Row Level Security) for multi-tenant business and academic apps."
+      },
+      {
+        "name": "Linux VPS & Deployment",
+        "level": "Intermediate",
+        "description": "Self-hosting production services on Ubuntu VPS with Caddy auto-HTTPS, PM2, reverse proxies, and performance tuning."
+      }
+    ]
   },
   "techStack": {
     "title": "My Techstack",
@@ -132,7 +252,7 @@
     ]
   },
   "contact": {
-    "heading": "Contact",
+    "heading": "Contacts",
     "connectHeading": "Connect",
     "connectLink": {
       "label": "LinkedIn — Muhammad Riszki Fadhillah",
@@ -148,7 +268,8 @@
       {
         "label": "LinkedIn",
         "url": "https://www.linkedin.com/in/muhammad-riszki-fadhillah-7289b3285/"
-      }
+      },
+      { "label": "Instagram", "url": "https://www.instagram.com/ris_.zki/" }
     ],
     "creditName": "Muhammad Riszki Fadhillah",
     "year": "2026"
@@ -159,14 +280,16 @@
       {
         "icon": "linkedin",
         "url": "https://www.linkedin.com/in/muhammad-riszki-fadhillah-7289b3285/"
-      }
+      },
+      { "icon": "strava", "url": "https://www.strava.com/athletes/133213688" },
+      { "icon": "instagram", "url": "https://www.instagram.com/ris_.zki/" }
     ],
     "resume": "/CV.pdf",
     "showResume": true
   },
   "admin": {
-    "displayName": "MUHAMMAD",
-    "avatarInitials": "MR",
+    "displayName": "Muhammad Riszki Fadhillah",
+    "avatarInitials": "MRF",
     "brandMark": "MRF",
     "brandImage": ""
   }

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#0f232c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#5eead4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="1020" cy="120" r="240" fill="#14b8a6" opacity="0.1"/>
+  <circle cx="180" cy="660" r="210" fill="#38bdf8" opacity="0.08"/>
+
+  <!-- Browser frame -->
+  <rect x="76" y="64" width="1048" height="622" rx="18" fill="#111a2b" stroke="#22324d" stroke-width="2"/>
+  <rect x="76" y="64" width="1048" height="46" rx="18" fill="#162238"/>
+  <rect x="76" y="92" width="1048" height="18" fill="#162238"/>
+  <circle cx="108" cy="87" r="6" fill="#ef4444" opacity="0.8"/>
+  <circle cx="130" cy="87" r="6" fill="#f59e0b" opacity="0.8"/>
+  <circle cx="152" cy="87" r="6" fill="#22c55e" opacity="0.8"/>
+  <rect x="420" y="75" width="360" height="24" rx="12" fill="#0d1525"/>
+  <text x="600" y="91" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">sadar.rilah.site</text>
+
+  <!-- Sidebar -->
+  <rect x="96" y="130" width="210" height="534" rx="12" fill="#0d1525" stroke="#1e2d45"/>
+  <text x="122" y="170" fill="#5eead4" font-family="system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="2">SADAR</text>
+  <text x="122" y="190" fill="#64748b" font-family="system-ui, sans-serif" font-size="11">FT · Darma Persada</text>
+  <rect x="114" y="216" width="174" height="36" rx="8" fill="#14b8a6" opacity="0.18"/>
+  <text x="132" y="239" fill="#5eead4" font-family="system-ui, sans-serif" font-size="13" font-weight="600">12 Layanan Surat</text>
+  <text x="132" y="280" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Alur Persetujuan</text>
+  <text x="132" y="316" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Tanda Tangan Digital</text>
+  <text x="132" y="352" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Verifikasi Publik</text>
+  <text x="132" y="388" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Audit Log &amp; Role</text>
+
+  <!-- Main header -->
+  <text x="336" y="168" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="28" font-weight="700">Sistem Administrasi Arsip Digital</text>
+  <text x="336" y="196" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">Pengajuan surat akademik, persetujuan bertingkat 13 role, PDF bernomor &amp; token verifikasi</text>
+
+  <!-- Stats row -->
+  <rect x="336" y="222" width="235" height="98" rx="12" fill="#0d1525" stroke="#1e2d45"/>
+  <text x="358" y="254" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">LAYANAN SURAT</text>
+  <text x="358" y="296" fill="#5eead4" font-family="system-ui, sans-serif" font-size="34" font-weight="700">12</text>
+
+  <rect x="590" y="222" width="235" height="98" rx="12" fill="#0d1525" stroke="#1e2d45"/>
+  <text x="612" y="254" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">PERAN APPROVAL</text>
+  <text x="612" y="296" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="34" font-weight="700">13</text>
+
+  <rect x="844" y="222" width="254" height="98" rx="12" fill="#0d1525" stroke="#1e2d45"/>
+  <text x="866" y="254" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">DOKUMEN PDF</text>
+  <text x="866" y="296" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="26" font-weight="700">Signed &amp; Verified</text>
+
+  <!-- Workflow card -->
+  <rect x="336" y="344" width="762" height="232" rx="14" fill="#0d1525" stroke="#1e2d45"/>
+  <text x="364" y="382" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Alur Pengajuan &amp; Penerbitan Surat</text>
+
+  <rect x="364" y="408" width="160" height="74" rx="10" fill="#162238" stroke="#284066"/>
+  <text x="382" y="438" fill="#5eead4" font-family="system-ui, sans-serif" font-size="12" font-weight="600">01 · MAHASISWA</text>
+  <text x="382" y="462" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">Ajukan via Google</text>
+
+  <rect x="546" y="408" width="160" height="74" rx="10" fill="#162238" stroke="#284066"/>
+  <text x="564" y="438" fill="#5eead4" font-family="system-ui, sans-serif" font-size="12" font-weight="600">02 · PEJABAT</text>
+  <text x="564" y="462" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">Tinjau &amp; Setujui</text>
+
+  <rect x="728" y="408" width="160" height="74" rx="10" fill="#162238" stroke="#284066"/>
+  <text x="746" y="438" fill="#5eead4" font-family="system-ui, sans-serif" font-size="12" font-weight="600">03 · DOMPDF</text>
+  <text x="746" y="462" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">Nomor &amp; TTD</text>
+
+  <rect x="910" y="408" width="160" height="74" rx="10" fill="#14b8a6" opacity="0.2" stroke="#14b8a6"/>
+  <text x="928" y="438" fill="#5eead4" font-family="system-ui, sans-serif" font-size="12" font-weight="600">04 · VERIFIKASI</text>
+  <text x="928" y="462" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13">Token Keaslian</text>
+
+  <!-- Tech pills -->
+  <rect x="364" y="512" width="104" height="32" rx="16" fill="#162238"/>
+  <text x="416" y="533" text-anchor="middle" fill="#5eead4" font-family="system-ui, sans-serif" font-size="13">Laravel 13</text>
+  <rect x="480" y="512" width="84" height="32" rx="16" fill="#162238"/>
+  <text x="522" y="533" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">MySQL</text>
+  <rect x="576" y="512" width="110" height="32" rx="16" fill="#162238"/>
+  <text x="631" y="533" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">Tailwind CSS</text>
+  <rect x="698" y="512" width="96" height="32" rx="16" fill="#162238"/>
+  <text x="746" y="533" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">Alpine.js</text>
+  <rect x="806" y="512" width="96" height="32" rx="16" fill="#162238"/>
+  <text x="854" y="533" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">DomPDF</text>
+
+  <!-- Bottom status bar -->
+  <rect x="336" y="600" width="762" height="64" rx="12" fill="#0d1525" stroke="#1e2d45"/>
+  <circle cx="366" cy="632" r="6" fill="#22c55e"/>
+  <text x="384" y="637" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="14">Live Production · Fakultas Teknik, Universitas Darma Persada</text>
+  <rect x="976" y="616" width="102" height="32" rx="8" fill="url(#accent)"/>
+  <text x="1027" y="637" text-anchor="middle" fill="#062020" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Live App ↗</text>
+</svg>

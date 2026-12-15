@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#1f120c"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="980" cy="140" r="240" fill="#fc4c02" opacity="0.14"/>
+  <circle cx="180" cy="640" r="220" fill="#14b8a6" opacity="0.08"/>
+
+  <!-- Main container -->
+  <rect x="76" y="64" width="1048" height="622" rx="18" fill="#141821" stroke="#2c2420" stroke-width="2"/>
+  <rect x="76" y="64" width="1048" height="46" rx="18" fill="#1b1f2a"/>
+  <rect x="76" y="92" width="1048" height="18" fill="#1b1f2a"/>
+  <circle cx="108" cy="87" r="6" fill="#ef4444" opacity="0.8"/>
+  <circle cx="130" cy="87" r="6" fill="#f59e0b" opacity="0.8"/>
+  <circle cx="152" cy="87" r="6" fill="#22c55e" opacity="0.8"/>
+  <rect x="420" y="75" width="360" height="24" rx="12" fill="#10131b"/>
+  <text x="600" y="91" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">coach.rilah.site</text>
+
+  <!-- Title -->
+  <rect x="122" y="140" width="166" height="30" rx="15" fill="#fc4c02" opacity="0.2"/>
+  <text x="205" y="160" text-anchor="middle" fill="#fb923c" font-family="system-ui, sans-serif" font-size="12" font-weight="700">STRAVA API · PWA</text>
+  <text x="122" y="210" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="36" font-weight="800">Personal Trainer — Strava Coach</text>
+  <text x="122" y="238" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">Pantau progres mingguan, riwayat lari/olahraga, dan rekomendasi latihan otomatis dari akun Strava.</text>
+
+  <!-- KPI Cards -->
+  <rect x="122" y="268" width="296" height="114" rx="14" fill="#1b202c" stroke="#2d3446"/>
+  <text x="148" y="300" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">WEEKLY DISTANCE</text>
+  <text x="148" y="346" fill="#fb923c" font-family="system-ui, sans-serif" font-size="36" font-weight="800">34.8 km</text>
+  <text x="148" y="368" fill="#5eead4" font-family="system-ui, sans-serif" font-size="12">Synced live via Strava OAuth</text>
+
+  <rect x="444" y="268" width="296" height="114" rx="14" fill="#1b202c" stroke="#2d3446"/>
+  <text x="470" y="300" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">NEXT WORKOUT</text>
+  <text x="470" y="342" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="26" font-weight="700">Easy Run · 6 km</text>
+  <text x="470" y="368" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Zone 2 recovery recommendation</text>
+
+  <rect x="766" y="268" width="312" height="114" rx="14" fill="#1b202c" stroke="#2d3446"/>
+  <text x="792" y="300" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">CONSISTENCY</text>
+  <text x="792" y="346" fill="#5eead4" font-family="system-ui, sans-serif" font-size="36" font-weight="800">5 / 5</text>
+  <text x="792" y="368" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Sessions completed this week</text>
+
+  <!-- Activity Chart -->
+  <rect x="122" y="406" width="956" height="176" rx="14" fill="#10141e" stroke="#262d3d"/>
+  <text x="150" y="440" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Weekly Training Load</text>
+  <rect x="180" y="510" width="64" height="44" rx="8" fill="url(#bar)" opacity="0.7"/>
+  <rect x="294" y="476" width="64" height="78" rx="8" fill="url(#bar)"/>
+  <rect x="408" y="496" width="64" height="58" rx="8" fill="url(#bar)" opacity="0.8"/>
+  <rect x="522" y="460" width="64" height="94" rx="8" fill="url(#bar)"/>
+  <rect x="636" y="484" width="64" height="70" rx="8" fill="url(#bar)" opacity="0.85"/>
+  <rect x="750" y="452" width="64" height="102" rx="8" fill="#14b8a6"/>
+  <rect x="864" y="520" width="64" height="34" rx="8" fill="#334155"/>
+
+  <!-- Footer -->
+  <rect x="122" y="608" width="96" height="34" rx="17" fill="#1f2533"/><text x="170" y="630" text-anchor="middle" fill="#fb923c" font-family="system-ui, sans-serif" font-size="13">Node.js</text>
+  <rect x="230" y="608" width="110" height="34" rx="17" fill="#1f2533"/><text x="285" y="630" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">Strava OAuth</text>
+  <rect x="352" y="608" width="96" height="34" rx="17" fill="#1f2533"/><text x="400" y="630" text-anchor="middle" fill="#5eead4" font-family="system-ui, sans-serif" font-size="13">Mobile PWA</text>
+  <rect x="920" y="606" width="158" height="36" rx="10" fill="#fc4c02"/><text x="999" y="629" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Open Coach ↗</text>
+</svg>
