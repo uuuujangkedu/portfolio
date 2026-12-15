@@ -11,14 +11,20 @@ const Loading = ({ percent }: { percent: number }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
 
-  if (percent >= 100) {
-    setTimeout(() => {
+  useEffect(() => {
+    if (percent < 100) return;
+    let t2: number | undefined;
+    const t1 = window.setTimeout(() => {
       setLoaded(true);
-      setTimeout(() => {
+      t2 = window.setTimeout(() => {
         setIsLoaded(true);
       }, 250);
     }, 150);
-  }
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [percent]);
 
   useEffect(() => {
     import("./utils/initialFX").then((module) => {
