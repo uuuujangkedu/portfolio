@@ -29,10 +29,20 @@ const Lanyard = () => {
     cardFrontTag,
   } = useContent().landing;
   const { isLoading } = useLoading();
-  const [src] = useState(() => photo || randomPhoto());
-  const [backSrc] = useState(() => backPhoto || randomPhoto());
+  const fallbackFront = useRef(randomPhoto());
+  const fallbackBack = useRef(randomPhoto());
+  const src = photo || fallbackFront.current;
+  const backSrc = backPhoto || fallbackBack.current;
   const [broken, setBroken] = useState(false);
   const [backBroken, setBackBroken] = useState(false);
+
+  useEffect(() => {
+    setBroken(false);
+  }, [src]);
+
+  useEffect(() => {
+    setBackBroken(false);
+  }, [backSrc]);
   const [pose, setPose] = useState({ angle: 0, stretch: 0 });
   const [strap, setStrap] = useState(strapFallback);
   const [grab, setGrab] = useState(false);

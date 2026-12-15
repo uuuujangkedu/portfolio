@@ -1252,6 +1252,169 @@ button:disabled {
   font-size: 12px;
 }
 
+/* ---------- lanyard editor ---------- */
+
+.ad-lanyard-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.ad-lanyard-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ad-lanyard-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ad-muted);
+}
+
+.ad-lanyard-stage-head button {
+  padding: 4px 9px;
+  font-size: 12px;
+}
+
+.ad-lanyard-card-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  perspective: 900px;
+}
+
+.ad-lanyard-card-btn:hover {
+  background: transparent;
+}
+
+.ad-lanyard-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4.1;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+
+.ad-lanyard-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.ad-lanyard-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--ad-line-strong);
+  border-radius: 10px;
+  background: var(--ad-sunken);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ad-lanyard-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ad-lanyard-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(5, 8, 16, 0.92));
+  pointer-events: none;
+}
+
+.ad-lanyard-back {
+  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: radial-gradient(circle at 30% 15%, #1d3d44, #0b1219 72%);
+}
+
+.ad-lanyard-back::after {
+  display: none;
+}
+
+.ad-lanyard-back img {
+  border-radius: 6px;
+  max-height: 82%;
+  object-fit: cover;
+}
+
+.ad-lanyard-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--ad-accent);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.ad-lanyard-caption {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.ad-lanyard-caption strong {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--ad-ink);
+}
+
+.ad-lanyard-caption span {
+  font-size: 10px;
+  color: var(--ad-secondary);
+}
+
+.ad-lanyard-caption em {
+  margin-top: 2px;
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ad-accent);
+}
+
+.ad-lanyard-hint {
+  margin: 0;
+  color: var(--ad-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.ad-lanyard-fields {
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .ad-lanyard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ad-lanyard-card-btn {
+    max-width: 210px;
+  }
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 1180px) {

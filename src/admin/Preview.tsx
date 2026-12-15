@@ -5,6 +5,7 @@ import type { Content } from "../lib/content";
 // element to scroll to once it is up. Project and Certificates have their own
 // full pages; everything else is a section of the landing page.
 const targets: Record<string, { src: string; anchor?: string }> = {
+  lanyard: { src: "/", anchor: "#landingDiv" },
   landing: { src: "/", anchor: "#landingDiv" },
   about: { src: "/", anchor: "#about" },
   whatIDo: { src: "/", anchor: ".whatIDO" },

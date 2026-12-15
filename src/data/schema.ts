@@ -83,17 +83,6 @@ export const sections: Section[] = [
       { key: "roleIntro", label: "Baris peran", type: "text" },
       { key: "rolePrimary", label: "Kata peran A", type: "text" },
       { key: "roleSecondary", label: "Kata peran B", type: "text" },
-      {
-        key: "photo",
-        label: "Foto lanyard depan (kosong = foto acak)",
-        type: "image",
-      },
-      {
-        key: "backPhoto",
-        label: "Foto lanyard belakang (kosong = foto acak)",
-        type: "image",
-      },
-      { key: "cardFrontTag", label: "Teks kartu depan", type: "text", note: "Tidak tampil di tampilan mobile — hanya di desktop." },
     ],
   },
   {

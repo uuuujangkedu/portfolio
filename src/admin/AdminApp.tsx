@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { ComponentType } from "react";
 import {
+  MdBadge,
   MdBuild,
   MdContacts,
   MdDashboard,
@@ -20,6 +21,7 @@ import {
   MdWork,
 } from "react-icons/md";
 import { FieldEditor } from "./FieldEditor";
+import LanyardEditor from "./LanyardEditor";
 import Overview from "./Overview";
 import Preview from "./Preview";
 import { Field, sections, type Section } from "../data/schema";
@@ -404,6 +406,14 @@ const AdminApp = () => {
           </button>
 
           <div className="ad-nav-group-label">Konten utama</div>
+          <button
+            type="button"
+            className={page === "lanyard" ? "active" : ""}
+            onClick={() => setPage("lanyard")}
+          >
+            <MdBadge />
+            <span>Foto Lanyard</span>
+          </button>
           {primarySections.map(renderNavButton)}
 
           <details
@@ -437,7 +447,11 @@ const AdminApp = () => {
               <span className="ad-status">{status}</span>
             ) : (
               <span className="ad-status-muted">
-                {activeSection ? activeSection.label : "Beranda"}
+                {page === "lanyard"
+                  ? "Foto Lanyard"
+                  : activeSection
+                    ? activeSection.label
+                    : "Beranda"}
               </span>
             )}
           </div>
@@ -494,6 +508,41 @@ const AdminApp = () => {
 
         {page === "overview" ? (
           <Overview content={content} onOpen={setPage} />
+        ) : page === "lanyard" ? (
+          <div
+            className={
+              showPreview
+                ? "ad-page ad-editor-split"
+                : "ad-page ad-page-narrow"
+            }
+          >
+            <div>
+              <header className="ad-page-head">
+                <h1>Foto Lanyard</h1>
+                <p>
+                  Ganti foto depan, foto belakang, dan label kartu lanyard lalu
+                  tekan Simpan (Ctrl+S).
+                </p>
+              </header>
+              <section className="ad-card">
+                <LanyardEditor
+                  landing={content.landing}
+                  onChange={(nextLanding) =>
+                    setContent({ ...content, landing: nextLanding })
+                  }
+                />
+              </section>
+            </div>
+
+            {showPreview && (
+              <Preview
+                key={previewKey}
+                page="lanyard"
+                content={content}
+                onRefresh={() => setPreviewKey((value) => value + 1)}
+              />
+            )}
+          </div>
         ) : (
           <div
             className={

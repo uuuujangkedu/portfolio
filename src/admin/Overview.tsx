@@ -106,10 +106,10 @@ const Overview = ({ content, onOpen }: Props) => {
       desc: "Atur link resume, tanggal update CV, dan ikon sosial",
     },
     {
-      key: "landing",
-      title: "Profil & Halaman Depan",
-      meta: content.landing.roleIntro || "Hero",
-      desc: "Ubah nama, peran, dan foto lanyard",
+      key: "lanyard",
+      title: "Foto Lanyard",
+      meta: content.landing.photo ? "Foto terpasang" : "Foto acak",
+      desc: "Upload & atur foto depan, belakang, dan label kartu lanyard",
     },
   ];
 
