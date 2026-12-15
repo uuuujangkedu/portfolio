@@ -7,6 +7,11 @@ export type AiHealth = {
   model: string;
 };
 
+export type AiChatMessage = {
+  role: "user" | "assistant";
+  content: string;
+};
+
 export type AiResult = {
   text: string;
   provider: string;
@@ -24,7 +29,7 @@ export async function getAiHealth(): Promise<AiHealth | null> {
 }
 
 export async function askAdminAi(params: {
-  instruction: string;
+  messages: AiChatMessage[];
   context?: string;
   section?: string;
 }): Promise<AiResult> {
@@ -56,7 +61,9 @@ export async function askAdminAi(params: {
   };
 
   if (!res.ok) {
-    throw new Error(payload.error || `Gagal menghubungi Asisten AI (HTTP ${res.status}).`);
+    throw new Error(
+      payload.error || `Gagal menghubungi Asisten AI (HTTP ${res.status}).`
+    );
   }
 
   return {

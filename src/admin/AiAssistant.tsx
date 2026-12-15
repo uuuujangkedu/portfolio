@@ -1,6 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Content } from "../lib/content";
-import { askAdminAi, getAiHealth, type AiHealth } from "../lib/adminAi";
+import {
+  askAdminAi,
+  getAiHealth,
+  type AiChatMessage,
+  type AiHealth,
+} from "../lib/adminAi";
 
 type Props = {
   content: Content;
@@ -9,8 +14,16 @@ type Props = {
 
 type ScopeKey = "all" | "about" | "career" | "work" | "whatIDo" | "skills";
 
+type StoredChat = {
+  scope: ScopeKey;
+  messages: AiChatMessage[];
+  draft: string;
+};
+
+const STORAGE_KEY = "portfolio:admin-ai-chat";
+
 const SCOPES: Array<{ key: ScopeKey; label: string }> = [
-  { key: "all", label: "Ringkasan seluruh portfolio" },
+  { key: "all", label: "Seluruh portfolio" },
   { key: "about", label: "About Me" },
   { key: "career", label: "My Career" },
   { key: "work", label: "Daftar Project" },
@@ -23,7 +36,7 @@ const PRESETS: Array<{ label: string; scope: ScopeKey; prompt: string }> = [
     label: "Review portfolio",
     scope: "all",
     prompt:
-      "Berikan 4 saran singkat dan konkret dalam Bahasa Indonesia untuk meningkatkan daya tarik portfolio ini bagi recruiter (fokus ke kejelasan profil, proyek, dan posisi peran).",
+      "Berikan 4 saran singkat dan konkret dalam Bahasa Indonesia untuk meningkatkan daya tarik portfolio ini bagi recruiter.",
   },
   {
     label: "Rapikan About Me (EN)",
@@ -45,6 +58,35 @@ const PRESETS: Array<{ label: string; scope: ScopeKey; prompt: string }> = [
   },
 ];
 
+function loadStoredChat(): StoredChat {
+  if (typeof sessionStorage === "undefined") {
+    return { scope: "all", messages: [], draft: "" };
+  }
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return { scope: "all", messages: [], draft: "" };
+    const parsed = JSON.parse(raw) as Partial<StoredChat>;
+    const validScope = SCOPES.some((s) => s.key === parsed.scope)
+      ? (parsed.scope as ScopeKey)
+      : "all";
+    const validMessages = Array.isArray(parsed.messages)
+      ? parsed.messages.filter(
+          (m): m is AiChatMessage =>
+            Boolean(m) &&
+            (m.role === "user" || m.role === "assistant") &&
+            typeof m.content === "string"
+        )
+      : [];
+    return {
+      scope: validScope,
+      messages: validMessages,
+      draft: typeof parsed.draft === "string" ? parsed.draft : "",
+    };
+  } catch {
+    return { scope: "all", messages: [], draft: "" };
+  }
+}
+
 function buildContext(content: Content, scope: ScopeKey): string {
   if (scope === "about") {
     return content.about.paragraph;
@@ -61,7 +103,10 @@ function buildContext(content: Content, scope: ScopeKey): string {
   }
   if (scope === "whatIDo") {
     return content.whatIDo
-      .map((w) => `- ${w.title} (${w.subtitle}): ${w.description} | Tags: ${w.tags.join(", ")}`)
+      .map(
+        (w) =>
+          `- ${w.title} (${w.subtitle}): ${w.description} | Tags: ${w.tags.join(", ")}`
+      )
       .join("\n");
   }
   if (scope === "skills") {
@@ -69,7 +114,6 @@ function buildContext(content: Content, scope: ScopeKey): string {
       .map((s) => `- ${s.name} (${s.level}): ${s.description}`)
       .join("\n");
   }
-  // Compact full summary to stay well within free-tier token budgets.
   return [
     `Name: ${content.landing.firstName} ${content.landing.lastName}`,
     `Headline: ${content.landing.roleIntro} — ${content.landing.rolePrimary} / ${content.landing.roleSecondary}`,
@@ -85,50 +129,90 @@ function buildContext(content: Content, scope: ScopeKey): string {
 }
 
 const AiAssistant = ({ content, onApplyAbout }: Props) => {
+  const initial = loadStoredChat();
   const [health, setHealth] = useState<AiHealth | null>(null);
-  const [scope, setScope] = useState<ScopeKey>("all");
-  const [instruction, setInstruction] = useState("");
+  const [scope, setScope] = useState<ScopeKey>(initial.scope);
+  const [messages, setMessages] = useState<AiChatMessage[]>(initial.messages);
+  const [draft, setDraft] = useState(initial.draft);
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState("");
-  const [meta, setMeta] = useState("");
   const [error, setError] = useState("");
-  const [copied, setCopied] = useState(false);
+  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const endRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     getAiHealth().then(setHealth);
   }, []);
 
-  const run = async (customPrompt?: string, customScope?: ScopeKey) => {
-    const promptToSend = (customPrompt ?? instruction).trim();
-    const activeScope = customScope ?? scope;
-    if (!promptToSend || busy) return;
+  // Persist chat across tab switches and page refreshes within this browser tab session.
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ scope, messages, draft })
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [scope, messages, draft]);
 
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages.length, busy]);
+
+  const send = async (customText?: string, customScope?: ScopeKey) => {
+    const text = (customText ?? draft).trim();
+    const activeScope = customScope ?? scope;
+    if (!text || busy) return;
+
+    const nextMessages: AiChatMessage[] = [
+      ...messages,
+      { role: "user", content: text },
+    ];
+    setMessages(nextMessages);
+    setDraft("");
     setBusy(true);
     setError("");
-    setCopied(false);
+
     try {
       const res = await askAdminAi({
-        section: SCOPES.find((s) => s.key === activeScope)?.label || "Portfolio",
+        section:
+          SCOPES.find((s) => s.key === activeScope)?.label || "Portfolio",
         context: buildContext(content, activeScope),
-        instruction: promptToSend,
+        messages: nextMessages,
       });
-      setResult(res.text);
-      setMeta([res.provider, res.model].filter(Boolean).join(" · "));
+      setMessages([
+        ...nextMessages,
+        { role: "assistant", content: res.text },
+      ]);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
+      // Restore message into draft if request failed so user doesn't lose what they typed
+      setMessages(messages);
+      setDraft(text);
     } finally {
       setBusy(false);
+      window.setTimeout(() => inputRef.current?.focus(), 0);
     }
   };
 
-  const copyResult = async () => {
-    if (!result) return;
+  const resetChat = () => {
+    setMessages([]);
+    setDraft("");
+    setError("");
+    setCopiedIndex(null);
+    inputRef.current?.focus();
+  };
+
+  const copyMessage = async (text: string, index: number) => {
     try {
-      await navigator.clipboard.writeText(result);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      await navigator.clipboard.writeText(text);
+      setCopiedIndex(index);
+      window.setTimeout(() => {
+        setCopiedIndex((curr) => (curr === index ? null : curr));
+      }, 1800);
     } catch {
-      // Fallback ignored if clipboard blocked
+      // Ignore clipboard failure
     }
   };
 
@@ -138,12 +222,14 @@ const AiAssistant = ({ content, onApplyAbout }: Props) => {
         <div>
           <h1>Asisten AI</h1>
           <p>
-            Bantu tulis, rapikan, atau review isi portfolio menggunakan konteks
-            konten kamu sekarang.
+            Obrolan tersimpan selama tab ini terbuka — aman pindah ke menu lain
+            untuk menyalin hasil.
           </p>
         </div>
         {health ? (
-          <span className={health.configured ? "ad-chip" : "ad-chip ad-chip-warn"}>
+          <span
+            className={health.configured ? "ad-chip" : "ad-chip ad-chip-warn"}
+          >
             {health.configured
               ? `${health.provider} · ${health.model}`
               : "API key belum diisi"}
@@ -153,106 +239,135 @@ const AiAssistant = ({ content, onApplyAbout }: Props) => {
 
       {health && !health.configured && (
         <div className="ad-note">
-          Server proxy AI sudah aktif, tinggal isi <code>AI_API_KEY</code> (free
-          tier Gemini / Groq) di <code>/var/www/portfolio/.env.server</code> lalu
-          jalankan <code>pm2 restart portfolio-ai</code>.
+          Server proxy AI sudah aktif, tinggal isi <code>AI_API_KEY</code> di{" "}
+          <code>/var/www/portfolio/.env.server</code> lalu jalankan{" "}
+          <code>pm2 restart portfolio-ai</code>.
         </div>
       )}
 
-      <section className="ad-card ad-ai-card">
-        <div className="ad-section-label">Aksi cepat (1 klik)</div>
-        <div className="ad-ai-presets">
-          {PRESETS.map((preset) => (
+      <section className="ad-card ad-chat-shell">
+        <div className="ad-chat-bar">
+          <label className="ad-chat-scope">
+            <span>Konteks</span>
+            <select
+              value={scope}
+              onChange={(e) => setScope(e.target.value as ScopeKey)}
+              disabled={busy}
+            >
+              {SCOPES.map((item) => (
+                <option key={item.key} value={item.key}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          {messages.length > 0 && (
             <button
-              key={preset.label}
               type="button"
               className="ad-ghost"
+              onClick={resetChat}
               disabled={busy}
-              onClick={() => {
-                setScope(preset.scope);
-                setInstruction(preset.prompt);
-                run(preset.prompt, preset.scope);
-              }}
             >
-              {preset.label}
+              Obrolan baru
             </button>
-          ))}
+          )}
         </div>
 
-        <label className="ad-field">
-          <span>Konteks yang dikirim ke AI</span>
-          <select
-            value={scope}
-            onChange={(e) => setScope(e.target.value as ScopeKey)}
-            disabled={busy}
-          >
-            {SCOPES.map((item) => (
-              <option key={item.key} value={item.key}>
-                {item.label}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="ad-chat-feed">
+          {messages.length === 0 ? (
+            <div className="ad-chat-empty">
+              <p>Pilih aksi cepat atau langsung ketik pertanyaanmu di bawah:</p>
+              <div className="ad-ai-presets">
+                {PRESETS.map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    className="ad-ghost"
+                    disabled={busy}
+                    onClick={() => {
+                      setScope(preset.scope);
+                      send(preset.prompt, preset.scope);
+                    }}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            messages.map((msg, idx) => (
+              <div
+                key={idx}
+                className={`ad-chat-msg ad-chat-msg-${msg.role}`}
+              >
+                <div className="ad-chat-msg-head">
+                  <span>{msg.role === "user" ? "Kamu" : "Asisten AI"}</span>
+                  {msg.role === "assistant" && (
+                    <div className="ad-chat-msg-actions">
+                      {scope === "about" && (
+                        <button
+                          type="button"
+                          className="ad-link"
+                          onClick={() => onApplyAbout(msg.content)}
+                        >
+                          Terapkan ke About
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className="ad-link"
+                        onClick={() => copyMessage(msg.content, idx)}
+                      >
+                        {copiedIndex === idx ? "Tersalin" : "Salin"}
+                      </button>
+                    </div>
+                  )}
+                </div>
+                <div className="ad-chat-bubble">{msg.content}</div>
+              </div>
+            ))
+          )}
 
-        <label className="ad-field">
-          <span>Instruksi</span>
-          <textarea
-            rows={3}
-            value={instruction}
-            onChange={(e) => setInstruction(e.target.value)}
-            onKeyDown={(e) => {
-              if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-                e.preventDefault();
-                run();
-              }
-            }}
-            placeholder="Contoh: Buatkan deskripsi singkat 2 kalimat untuk project BengkelCatat dalam bahasa Inggris…"
-            disabled={busy}
-          />
-        </label>
-
-        <div className="ad-ai-actions">
-          <span className="ad-field-note">
-            Hasil AI tidak otomatis disimpan — kamu tetap review sebelum klik Simpan.
-          </span>
-          <button
-            type="button"
-            className="ad-primary"
-            disabled={busy || !instruction.trim()}
-            onClick={() => run()}
-          >
-            {busy ? "Memproses…" : "Kirim"}
-          </button>
+          {busy && (
+            <div className="ad-chat-msg ad-chat-msg-assistant">
+              <div className="ad-chat-msg-head">
+                <span>Asisten AI</span>
+              </div>
+              <div className="ad-chat-bubble ad-chat-typing">
+                Sedang mengetik…
+              </div>
+            </div>
+          )}
+          <div ref={endRef} />
         </div>
 
         {error ? <p className="ad-error ad-ai-error">{error}</p> : null}
-      </section>
 
-      {result ? (
-        <section className="ad-card ad-ai-output">
-          <div className="ad-card-head">
-            <div>
-              <h2>Hasil AI</h2>
-              {meta ? <p>{meta}</p> : null}
-            </div>
-            <div className="ad-ai-out-btns">
-              {scope === "about" && (
-                <button
-                  type="button"
-                  className="ad-add-btn"
-                  onClick={() => onApplyAbout(result)}
-                >
-                  Terapkan ke About Me
-                </button>
-              )}
-              <button type="button" className="ad-ghost" onClick={copyResult}>
-                {copied ? "Tersalin" : "Salin"}
-              </button>
-            </div>
-          </div>
-          <div className="ad-ai-text">{result}</div>
-        </section>
-      ) : null}
+        <div className="ad-chat-composer">
+          <textarea
+            ref={inputRef}
+            rows={2}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                send();
+              }
+            }}
+            placeholder="Ketik pesan atau jawabanmu… (Enter untuk kirim, Shift+Enter baris baru)"
+            disabled={busy}
+          />
+          <button
+            type="button"
+            className="ad-primary"
+            disabled={busy || !draft.trim()}
+            onClick={() => send()}
+          >
+            {busy ? "…" : "Kirim"}
+          </button>
+        </div>
+      </section>
     </div>
   );
 };

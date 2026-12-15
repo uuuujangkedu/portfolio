@@ -48,20 +48,25 @@ const DEFAULT_MODELS = {
   groq: "llama-3.3-70b-versatile",
   openrouter: "meta-llama/llama-3.3-70b-instruct:free",
 };
-const AI_MODEL = env("AI_MODEL", DEFAULT_MODELS[AI_PROVIDER] || "gemini-3.5-flash-lite");
+const AI_MODEL = env(
+  "AI_MODEL",
+  DEFAULT_MODELS[AI_PROVIDER] || "gemini-3.5-flash-lite"
+);
 
-const MAX_BODY_BYTES = 32 * 1024;
+const MAX_BODY_BYTES = 48 * 1024;
+const MAX_TOTAL_CHARS = 16_000;
+const MAX_HISTORY_TURNS = 14;
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_REQ = 20;
 const rateBuckets = new Map();
 
-const SYSTEM_PROMPT = [
+const BASE_SYSTEM_PROMPT = [
   "You are a concise, practical writing assistant embedded in Muhammad Riszki Fadhillah's portfolio admin dashboard (portfolio.rilah.site).",
   "Help polish, draft, shorten, or review portfolio copy (About, Career, Projects, Skills, Hero).",
   "Rules:",
-  "- Be concrete, specific, and grounded only in the facts provided in the prompt/context. Never invent fake metrics, fake clients, or unverified claims.",
+  "- Be concrete, specific, and grounded only in the facts provided in the conversation/context. Never invent fake metrics, fake clients, or unverified claims.",
   "- Avoid AI-hype buzzwords (supercharge, seamless, revolutionize, game-changing, unlock, magic).",
-  "- Match the language requested by the user (English or Indonesian). If unspecified, match the language of the input text.",
+  "- Match the language requested by the user (English or Indonesian). If unspecified, match the user's message language.",
   "- When asked to rewrite a field, return clean ready-to-paste copy without unnecessary preamble.",
 ].join("\n");
 
@@ -95,11 +100,19 @@ function checkRateLimit(userId) {
 
 async function verifyAdminToken(authHeader) {
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-    return { ok: false, status: 503, message: "Konfigurasi Supabase server belum lengkap." };
+    return {
+      ok: false,
+      status: 503,
+      message: "Konfigurasi Supabase server belum lengkap.",
+    };
   }
   const match = /^Bearer\s+(.+)$/i.exec(authHeader || "");
   if (!match) {
-    return { ok: false, status: 401, message: "Sesi admin diperlukan. Silakan login ulang." };
+    return {
+      ok: false,
+      status: 401,
+      message: "Sesi admin diperlukan. Silakan login ulang.",
+    };
   }
   const token = match[1].trim();
   const res = await fetch(`${SUPABASE_URL.replace(/\/$/, "")}/auth/v1/user`, {
@@ -110,14 +123,22 @@ async function verifyAdminToken(authHeader) {
     signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) {
-    return { ok: false, status: 401, message: "Sesi admin tidak valid atau sudah kedaluwarsa." };
+    return {
+      ok: false,
+      status: 401,
+      message: "Sesi admin tidak valid atau sudah kedaluwarsa.",
+    };
   }
   const user = await res.json();
   if (!user?.id) {
     return { ok: false, status: 401, message: "User Supabase tidak ditemukan." };
   }
   if (ADMIN_USER_UID && user.id !== ADMIN_USER_UID) {
-    return { ok: false, status: 403, message: "Akun ini tidak memiliki izin menggunakan Asisten AI." };
+    return {
+      ok: false,
+      status: 403,
+      message: "Akun ini tidak memiliki izin menggunakan Asisten AI.",
+    };
   }
   return { ok: true, userId: user.id };
 }
@@ -129,7 +150,11 @@ function readJsonBody(req) {
     req.on("data", (chunk) => {
       size += chunk.length;
       if (size > MAX_BODY_BYTES) {
-        reject(Object.assign(new Error("Payload terlalu besar (maks. 32 KB)."), { status: 413 }));
+        reject(
+          Object.assign(new Error("Payload terlalu besar (maks. 48 KB)."), {
+            status: 413,
+          })
+        );
         req.destroy();
         return;
       }
@@ -140,20 +165,28 @@ function readJsonBody(req) {
         const raw = Buffer.concat(chunks).toString("utf8");
         resolve(raw ? JSON.parse(raw) : {});
       } catch {
-        reject(Object.assign(new Error("Format JSON tidak valid."), { status: 400 }));
+        reject(
+          Object.assign(new Error("Format JSON tidak valid."), { status: 400 })
+        );
       }
     });
     req.on("error", () =>
-      reject(Object.assign(new Error("Gagal membaca request."), { status: 400 }))
+      reject(
+        Object.assign(new Error("Gagal membaca request."), { status: 400 })
+      )
     );
   });
 }
 
-async function callProvider(userPrompt) {
+async function callProvider(systemPrompt, history) {
   if (AI_PROVIDER === "gemini") {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
       AI_MODEL
     )}:generateContent`;
+    const contents = history.map((msg) => ({
+      role: msg.role === "assistant" ? "model" : "user",
+      parts: [{ text: msg.content }],
+    }));
     const res = await fetch(endpoint, {
       method: "POST",
       headers: {
@@ -161,8 +194,8 @@ async function callProvider(userPrompt) {
         "x-goog-api-key": AI_API_KEY,
       },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-        contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents,
         generationConfig: {
           temperature: 0.6,
           maxOutputTokens: 2048,
@@ -172,7 +205,11 @@ async function callProvider(userPrompt) {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      console.error("[portfolio-ai] gemini error:", res.status, data?.error?.message || "");
+      console.error(
+        "[portfolio-ai] gemini error:",
+        res.status,
+        data?.error?.message || ""
+      );
       const code = res.status === 429 ? 429 : 502;
       const msg =
         res.status === 429
@@ -187,7 +224,9 @@ async function callProvider(userPrompt) {
         .join("")
         .trim() || "";
     if (!text) {
-      throw Object.assign(new Error("AI tidak mengembalikan teks."), { status: 502 });
+      throw Object.assign(new Error("AI tidak mengembalikan teks."), {
+        status: 502,
+      });
     }
     return text;
   }
@@ -206,16 +245,24 @@ async function callProvider(userPrompt) {
       body: JSON.stringify({
         model: AI_MODEL,
         temperature: 0.6,
-        max_tokens: 1024,
+        max_tokens: 2048,
         messages: [
-          { role: "system", content: SYSTEM_PROMPT },
-          { role: "user", content: userPrompt },
+          { role: "system", content: systemPrompt },
+          ...history.map((msg) => ({
+            role: msg.role === "assistant" ? "assistant" : "user",
+            content: msg.content,
+          })),
         ],
       }),
       signal: AbortSignal.timeout(25_000),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
+      console.error(
+        `[portfolio-ai] ${AI_PROVIDER} error:`,
+        res.status,
+        data?.error?.message || ""
+      );
       const code = res.status === 429 ? 429 : 502;
       const msg =
         res.status === 429
@@ -225,13 +272,17 @@ async function callProvider(userPrompt) {
     }
     const text = data?.choices?.[0]?.message?.content?.trim() || "";
     if (!text) {
-      throw Object.assign(new Error("AI tidak mengembalikan teks."), { status: 502 });
+      throw Object.assign(new Error("AI tidak mengembalikan teks."), {
+        status: 502,
+      });
     }
     return text;
   }
 
   throw Object.assign(
-    new Error(`Provider AI tidak dikenal: ${AI_PROVIDER}. Gunakan gemini, groq, atau openrouter.`),
+    new Error(
+      `Provider AI tidak dikenal: ${AI_PROVIDER}. Gunakan gemini, groq, atau openrouter.`
+    ),
     { status: 500 }
   );
 }
@@ -263,7 +314,9 @@ const server = http.createServer(async (req, res) => {
       return json(
         res,
         429,
-        { error: `Terlalu banyak permintaan. Coba lagi dalam ${rate.retryAfterSec} detik.` },
+        {
+          error: `Terlalu banyak permintaan. Coba lagi dalam ${rate.retryAfterSec} detik.`,
+        },
         { "Retry-After": String(rate.retryAfterSec) }
       );
     }
@@ -276,26 +329,47 @@ const server = http.createServer(async (req, res) => {
     }
 
     const body = await readJsonBody(req);
-    const instruction = String(body.instruction || "").trim();
     const context = String(body.context || "").trim();
     const section = String(body.section || "").trim();
 
-    if (!instruction) {
-      return json(res, 400, { error: "Instruksi tidak boleh kosong." });
-    }
-    if (instruction.length + context.length > 6000) {
-      return json(res, 400, { error: "Teks terlalu panjang (maks. 6.000 karakter)." });
+    let history = [];
+    if (Array.isArray(body.messages)) {
+      history = body.messages
+        .filter(
+          (m) =>
+            m &&
+            (m.role === "user" || m.role === "assistant") &&
+            typeof m.content === "string" &&
+            m.content.trim().length > 0
+        )
+        .map((m) => ({ role: m.role, content: m.content.trim() }))
+        .slice(-MAX_HISTORY_TURNS);
+    } else if (typeof body.instruction === "string" && body.instruction.trim()) {
+      history = [{ role: "user", content: body.instruction.trim() }];
     }
 
-    const composedPrompt = [
-      section ? `Bagian portfolio: ${section}` : "",
-      context ? `Konteks isi saat ini:\n${context}` : "",
-      `Permintaan:\n${instruction}`,
+    if (history.length === 0) {
+      return json(res, 400, { error: "Pesan tidak boleh kosong." });
+    }
+
+    const totalChars =
+      context.length + history.reduce((sum, m) => sum + m.content.length, 0);
+    if (totalChars > MAX_TOTAL_CHARS) {
+      return json(res, 400, {
+        error:
+          "Riwayat obrolan terlalu panjang. Klik 'Obrolan baru' untuk memulai sesi segar.",
+      });
+    }
+
+    const systemPrompt = [
+      BASE_SYSTEM_PROMPT,
+      section ? `Active portfolio section: ${section}` : "",
+      context ? `Current portfolio content context:\n${context}` : "",
     ]
       .filter(Boolean)
       .join("\n\n");
 
-    const text = await callProvider(composedPrompt);
+    const text = await callProvider(systemPrompt, history);
     return json(res, 200, { text, provider: AI_PROVIDER, model: AI_MODEL });
   } catch (err) {
     const status = typeof err?.status === "number" ? err.status : 500;

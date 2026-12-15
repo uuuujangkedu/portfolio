@@ -31,6 +31,7 @@ export async function signIn(email: string, password: string): Promise<void> {
 
 export async function signOut(): Promise<void> {
   STORAGE?.removeItem(SESSION_KEY);
+  STORAGE?.removeItem("portfolio:admin-ai-chat");
   await supabase?.auth.signOut();
 }
 
