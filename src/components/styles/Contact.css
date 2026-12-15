@@ -85,6 +85,32 @@ a.contact-social {
   opacity: 0.5;
 }
 
+.contact-updated {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: rgba(234, 229, 236, 0.55);
+}
+
+.contact-updated a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  color: rgba(234, 229, 236, 0.65);
+  transition: color 0.2s ease;
+}
+
+.contact-updated a:hover {
+  color: var(--accentColor);
+}
+
 @media only screen and (max-width: 1600px) {
   .contact-section h3 {
     font-size: 50px;

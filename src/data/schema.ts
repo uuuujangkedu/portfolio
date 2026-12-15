@@ -205,6 +205,12 @@ export const sections: Section[] = [
       },
       { key: "creditName", label: "Nama di footer", type: "text" },
       { key: "year", label: "Tahun", type: "text" },
+      {
+        key: "siteUpdated",
+        label: "Tanggal update website (opsional)",
+        type: "text",
+        note: "Kosongkan untuk pakai tanggal build / update Supabase otomatis.",
+      },
     ],
   },
   {
@@ -227,6 +233,12 @@ export const sections: Section[] = [
         ],
       },
       { key: "resume", label: "Path file resume", type: "text" },
+      {
+        key: "resumeUpdated",
+        label: "Tanggal update CV / Resume",
+        type: "text",
+        note: "Contoh: 16 Nov 2026.",
+      },
       { key: "showResume", label: "Tampilkan tombol resume", type: "boolean" },
     ],
   },

@@ -130,7 +130,10 @@ const Navbar = () => {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <span>RESUME</span>
+                  <span>
+                    RESUME
+                    {social.resumeUpdated ? ` · ${social.resumeUpdated}` : ""}
+                  </span>
                   <TbNotes />
                 </a>
               )}

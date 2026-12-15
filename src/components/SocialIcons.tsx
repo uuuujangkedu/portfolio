@@ -87,17 +87,29 @@ const SocialIcons = ({ isMobileInline = false }: { isMobileInline?: boolean }) =
         })}
       </div>
       {social.showResume && (
-        <a
-          className="resume-button"
-          href={social.resume}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <HoverLinks text="RESUME" />
-          <span>
-            <TbNotes />
-          </span>
-        </a>
+        <>
+          <a
+            className="resume-button"
+            href={social.resume}
+            target="_blank"
+            rel="noreferrer"
+            title={
+              social.resumeUpdated
+                ? `CV / Resume · Updated ${social.resumeUpdated}`
+                : "CV / Resume"
+            }
+          >
+            <HoverLinks text="RESUME" />
+            <span>
+              <TbNotes />
+            </span>
+          </a>
+          {!isMobileInline && social.resumeUpdated && (
+            <span className="resume-updated">
+              Updated {social.resumeUpdated}
+            </span>
+          )}
+        </>
       )}
     </div>
   );

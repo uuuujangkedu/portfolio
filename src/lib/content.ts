@@ -26,6 +26,28 @@ export type Content = Omit<typeof fallback, "certificates" | "skills"> & {
 
 const OVERRIDE_KEY = "portfolio:content";
 const ROW_ID = "main";
+let remoteUpdatedAt: string | null = null;
+
+function formatDateLabel(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+}
+
+export function getSiteUpdatedLabel(custom?: string): string {
+  if (custom && custom.trim()) return custom.trim();
+  const buildIso =
+    typeof __SITE_UPDATED_AT__ !== "undefined" ? __SITE_UPDATED_AT__ : "";
+  const buildTime = buildIso ? Date.parse(buildIso) : 0;
+  const remoteTime = remoteUpdatedAt ? Date.parse(remoteUpdatedAt) : 0;
+  const latestIso =
+    remoteTime > buildTime && remoteUpdatedAt ? remoteUpdatedAt : buildIso;
+  return latestIso ? formatDateLabel(latestIso) : "";
+}
 
 // Reads the Supabase row when configured, otherwise a browser-local override,
 // otherwise the content.json bundled at build time.
@@ -33,14 +55,17 @@ export async function loadContent(): Promise<Content> {
   if (supabase) {
     const { data, error } = await supabase
       .from("site_content")
-      .select("data")
+      .select("data, updated_at")
       .eq("id", ROW_ID)
       .maybeSingle();
     if (error) {
       console.error("Supabase read failed, using bundled content:", error.message);
     } else if (data?.data) {
+      remoteUpdatedAt =
+        typeof data.updated_at === "string" ? data.updated_at : null;
       return data.data as Content;
     }
+    remoteUpdatedAt = null;
     return fallback as Content;
   }
 

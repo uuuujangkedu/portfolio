@@ -65,6 +65,25 @@
 .resume-button:hover {
   color: #fff;
 }
+.resume-updated {
+  display: none;
+}
+@media only screen and (min-width: 768px) {
+  .resume-updated {
+    display: block;
+    position: absolute;
+    bottom: 18px;
+    right: 0;
+    z-index: 99;
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.4px;
+    font-variant-numeric: tabular-nums;
+    color: rgba(234, 229, 236, 0.42);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+}
 div.resume-button span {
   color: #fff;
   font-size: 17px;

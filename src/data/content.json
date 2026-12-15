@@ -272,7 +272,8 @@
       { "label": "Instagram", "url": "https://www.instagram.com/ris_.zki/" }
     ],
     "creditName": "Muhammad Riszki Fadhillah",
-    "year": "2026"
+    "year": "2026",
+    "siteUpdated": ""
   },
   "social": {
     "icons": [
@@ -285,6 +286,7 @@
       { "icon": "instagram", "url": "https://www.instagram.com/ris_.zki/" }
     ],
     "resume": "/CV.pdf",
+    "resumeUpdated": "16 Nov 2026",
     "showResume": true
   },
   "admin": {

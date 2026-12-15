@@ -1,9 +1,12 @@
 import { MdArrowOutward, MdCopyright, MdArrowUpward } from "react-icons/md";
 import { useContent } from "../context/ContentProvider";
+import { getSiteUpdatedLabel } from "../lib/content";
 import "./styles/Contact.css";
 
 const Contact = () => {
-  const { contact } = useContent();
+  const { contact, social } = useContent();
+  const siteUpdated = getSiteUpdatedLabel(contact.siteUpdated);
+  const resumeUpdated = social.resumeUpdated?.trim();
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -60,6 +63,23 @@ const Contact = () => {
             <h5>
               <MdCopyright /> {contact.year}
             </h5>
+            {(siteUpdated || (social.showResume && resumeUpdated)) && (
+              <div className="contact-updated">
+                {siteUpdated && (
+                  <span>Website updated · {siteUpdated}</span>
+                )}
+                {social.showResume && resumeUpdated && (
+                  <a
+                    href={social.resume}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-cursor="disable"
+                  >
+                    CV / Resume updated · {resumeUpdated} <MdArrowOutward />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>
