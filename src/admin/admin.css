@@ -1415,6 +1415,50 @@ button:disabled {
   }
 }
 
+/* ---------- AI assistant ---------- */
+
+.ad-ai-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ad-ai-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ad-ai-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ad-ai-error {
+  margin: 0;
+}
+
+.ad-ai-out-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ad-ai-text {
+  white-space: pre-wrap;
+  padding: 14px 16px;
+  border: 1px solid var(--ad-line);
+  border-radius: 10px;
+  background: var(--ad-sunken);
+  color: var(--ad-ink);
+  font-size: 13.5px;
+  line-height: 1.65;
+  user-select: text;
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 1180px) {

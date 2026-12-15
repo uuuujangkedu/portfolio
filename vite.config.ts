@@ -7,6 +7,11 @@ export default defineConfig({
   define: {
     __SITE_UPDATED_AT__: JSON.stringify(new Date().toISOString()),
   },
+  server: {
+    proxy: {
+      "/api/ai": "http://127.0.0.1:3095",
+    },
+  },
   build: {
     rollupOptions: {
       input: {

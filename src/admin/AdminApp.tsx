@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { ComponentType } from "react";
 import {
+  MdAutoAwesome,
   MdBadge,
   MdBuild,
   MdContacts,
@@ -20,6 +21,7 @@ import {
   MdWorkspacePremium,
   MdWork,
 } from "react-icons/md";
+import AiAssistant from "./AiAssistant";
 import { FieldEditor } from "./FieldEditor";
 import LanyardEditor from "./LanyardEditor";
 import Overview from "./Overview";
@@ -404,6 +406,14 @@ const AdminApp = () => {
             <MdHomeWork />
             <span>Beranda</span>
           </button>
+          <button
+            type="button"
+            className={page === "ai" ? "active" : ""}
+            onClick={() => setPage("ai")}
+          >
+            <MdAutoAwesome />
+            <span>Asisten AI</span>
+          </button>
 
           <div className="ad-nav-group-label">Konten utama</div>
           <button
@@ -449,15 +459,17 @@ const AdminApp = () => {
               <span className="ad-status-muted">
                 {page === "lanyard"
                   ? "Foto Lanyard"
-                  : activeSection
-                    ? activeSection.label
-                    : "Beranda"}
+                  : page === "ai"
+                    ? "Asisten AI"
+                    : activeSection
+                      ? activeSection.label
+                      : "Beranda"}
               </span>
             )}
           </div>
 
           <div className="ad-topbar-actions">
-            {page !== "overview" && (
+            {page !== "overview" && page !== "ai" && (
               <button
                 type="button"
                 className={`ad-ghost${showPreview ? " is-active" : ""}`}
@@ -508,6 +520,18 @@ const AdminApp = () => {
 
         {page === "overview" ? (
           <Overview content={content} onOpen={setPage} />
+        ) : page === "ai" ? (
+          <AiAssistant
+            content={content}
+            onApplyAbout={(nextParagraph) => {
+              setContent({
+                ...content,
+                about: { ...content.about, paragraph: nextParagraph },
+              });
+              setStatus("Diterapkan ke About Me — klik Simpan untuk mempublikasikan");
+              setPage("about");
+            }}
+          />
         ) : page === "lanyard" ? (
           <div
             className={
