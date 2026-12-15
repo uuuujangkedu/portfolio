@@ -1,10 +1,10 @@
 {
   "seo": {
-    "title": "Riszki Fadhillah"
+    "title": "Riszki Fadhillah — Full-Stack Developer & AI Orchestrator"
   },
   "loader": {
     "initials": "MRF",
-    "marqueeWords": ["AI Orchestrator"],
+    "marqueeWords": ["Full-Stack Developer", "AI Orchestrator"],
     "speed": "Cepat"
   },
   "navbar": {
@@ -21,25 +21,25 @@
   },
   "landing": {
     "greeting": "Hello! I'm",
-    "firstName": "MUHAMMAD ",
+    "firstName": "MUHAMMAD",
     "lastName": "RISZKI FADHILLAH",
-    "roleIntro": "AI Orchestrator",
-    "rolePrimary": "Mobile Web ",
-    "roleSecondary": "Web",
+    "roleIntro": "Full-Stack & AI",
+    "rolePrimary": "Developer",
+    "roleSecondary": "Orchestrator",
     "photo": "https://vzvlyzhgbcwmyhazrkpx.supabase.co/storage/v1/object/public/images/1795544973425-IMG-0536.jpg",
     "backPhoto": "https://vzvlyzhgbcwmyhazrkpx.supabase.co/storage/v1/object/public/images/1795544997527-vidgap-com-ris-.zki.jpg",
-    "cardFrontTag": "AI Orchestrator",
+    "cardFrontTag": "Full-Stack · AI",
     "cardHint": "",
     "cardBackTag": ""
   },
   "about": {
     "title": "About Me",
-    "paragraph": "I am Muhammad Riszki Fadhillah — an AI Orchestrator & Full-Stack Developer based in Jakarta, studying at University of Darma Persada. I ship end-to-end web apps, PWAs, and REST APIs with TypeScript, React, SvelteKit, Laravel, Node.js, and Rust backed by MySQL, PostgreSQL, or Supabase. From university archive workflows (SADAR) and mobile-first workshop trackers (BengkelCatat) to team shift-scheduling PWAs and Strava-connected coaching tools, I turn real operational problems into live products deployed on self-managed Linux VPS. Currently open to work — onsite in Jakarta or remote."
+    "paragraph": "I am Muhammad Riszki Fadhillah — a Full-Stack Developer & AI Orchestrator based in Jakarta, studying at University of Darma Persada. I ship end-to-end web apps, PWAs, and REST APIs with TypeScript, React, SvelteKit, Laravel, Node.js, and Rust backed by MySQL, PostgreSQL, or Supabase. From university archive workflows (SADAR) and mobile-first workshop trackers (BengkelCatat) to team shift-scheduling PWAs and Strava-connected coaching tools, I combine software engineering with AI-assisted workflows to turn operational problems into live products on self-managed Linux VPS. Currently open to work — onsite in Jakarta or remote."
   },
   "whatIDo": [
     {
-      "title": "WEB DEVELOPMENT",
-      "subtitle": "Full-Stack Web Apps & PWAs",
+      "title": "FULL-STACK WEB",
+      "subtitle": "Web Apps & Installable PWAs",
       "description": "I build complete web apps and installable PWAs — from Laravel, React, and SvelteKit front ends to production VPS deployment with Caddy auto-HTTPS — tailored for campuses, small businesses, and daily workflows.",
       "tags": [
         "React & TypeScript",
@@ -51,29 +51,29 @@
       ]
     },
     {
-      "title": "API & DATA",
-      "subtitle": "Backend Services that Hold Up",
-      "description": "The part users never see: multi-tenant access control, OAuth integrations (Google, Strava), REST APIs, PDF generation, and automated tests — built on Node.js, Laravel/PHP, or Rust depending on the job.",
+      "title": "BACKEND & AI",
+      "subtitle": "APIs, Data & AI Orchestration",
+      "description": "The systems behind the UI: multi-tenant access control, OAuth integrations (Google, Strava), REST APIs, PDF generation, automated tests, and AI-orchestrated engineering workflows built on Node.js, Laravel/PHP, or Rust.",
       "tags": [
+        "AI Orchestration",
         "Node.js & Express",
         "Rust (laravel-rust)",
         "PHP & Laravel 13",
         "Supabase & RLS",
-        "MySQL & PostgreSQL",
-        "OAuth & REST API"
+        "MySQL & PostgreSQL"
       ]
     }
   ],
   "career": [
     {
-      "role": "AI Orchestrator & Full-Stack Developer",
+      "role": "Full-Stack & AI Orchestrator",
       "company": "Freelance · rilah.site",
-      "period": "present",
-      "description": "Directing AI-assisted engineering workflows to ship and operate live production web apps on Linux VPS: SADAR (university archive & digital letter system), BengkelCatat (Rust + Inertia/React workshop service tracker), Jadwal Shift (SvelteKit + Supabase PWA), Strava Coach PWA, and UMKM platforms."
+      "period": "NOW",
+      "description": "Combining full-stack engineering with AI-orchestrated workflows to build and operate live production web apps on Linux VPS: SADAR (university archive & digital letter system), BengkelCatat (Rust + Inertia/React workshop service tracker), Jadwal Shift (SvelteKit + Supabase PWA), Strava Coach PWA, and UMKM platforms."
     },
     {
       "role": "Backend Developer",
-      "company": "Freelance",
+      "company": "Freelance · OpenJob API",
       "period": "2025",
       "description": "Designed and shipped the OpenJob job marketplace RESTful API on Node.js, Express, and PostgreSQL with JWT authentication, job/application workflows, request validation, and automated integration tests."
     }
