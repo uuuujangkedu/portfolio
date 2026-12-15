@@ -44,11 +44,11 @@ const ADMIN_USER_UID = env("ADMIN_USER_UID");
 const AI_PROVIDER = env("AI_PROVIDER", "gemini").toLowerCase();
 const AI_API_KEY = env("AI_API_KEY") || env("GEMINI_API_KEY") || env("GROQ_API_KEY");
 const DEFAULT_MODELS = {
-  gemini: "gemini-2.5-flash",
+  gemini: "gemini-3.5-flash-lite",
   groq: "llama-3.3-70b-versatile",
   openrouter: "meta-llama/llama-3.3-70b-instruct:free",
 };
-const AI_MODEL = env("AI_MODEL", DEFAULT_MODELS[AI_PROVIDER] || "gemini-2.5-flash");
+const AI_MODEL = env("AI_MODEL", DEFAULT_MODELS[AI_PROVIDER] || "gemini-3.5-flash-lite");
 
 const MAX_BODY_BYTES = 32 * 1024;
 const RATE_WINDOW_MS = 60_000;
@@ -161,17 +161,18 @@ async function callProvider(userPrompt) {
         "x-goog-api-key": AI_API_KEY,
       },
       body: JSON.stringify({
-        system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
         contents: [{ role: "user", parts: [{ text: userPrompt }] }],
         generationConfig: {
           temperature: 0.6,
-          maxOutputTokens: 1024,
+          maxOutputTokens: 2048,
         },
       }),
       signal: AbortSignal.timeout(25_000),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
+      console.error("[portfolio-ai] gemini error:", res.status, data?.error?.message || "");
       const code = res.status === 429 ? 429 : 502;
       const msg =
         res.status === 429
@@ -181,7 +182,8 @@ async function callProvider(userPrompt) {
     }
     const text =
       data?.candidates?.[0]?.content?.parts
-        ?.map((p) => p.text || "")
+        ?.filter((p) => !p.thought && typeof p.text === "string")
+        .map((p) => p.text)
         .join("")
         .trim() || "";
     if (!text) {
