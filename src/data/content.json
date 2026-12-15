@@ -83,35 +83,35 @@
       "title": "SADAR — Digital Archive System",
       "category": "Academic Letter & Archive System",
       "tools": "Laravel 13, PHP, MySQL, Blade, Tailwind CSS, Alpine.js, DomPDF, Google OAuth, Digital Signature",
-      "image": "/images/projects/sadar.svg",
+      "image": "/images/projects/sadar.webp",
       "link": "https://sadar.rilah.site"
     },
     {
       "title": "BengkelCatat",
       "category": "Mobile-First Workshop Service Tracker",
       "tools": "Rust (laravel-rust), MySQL, Inertia v3, React, TypeScript, Tailwind CSS v4, WhatsApp Reminders",
-      "image": "/images/projects/bengkelcatat.svg",
+      "image": "/images/projects/bengkelcatat.webp",
       "link": "https://bengkel.rilah.site"
     },
     {
       "title": "Jadwal Shift",
       "category": "Team Shift Scheduler & Attendance PWA",
       "tools": "SvelteKit, Svelte 5, TypeScript, Supabase, ExcelJS, jsPDF, Offline PWA",
-      "image": "/images/projects/jadwal-shift.svg",
+      "image": "/images/projects/jadwal-shift.webp",
       "link": "https://jadwalbsi.rilah.site"
     },
     {
       "title": "Strava Coach (Personal Trainer)",
       "category": "Strava-Integrated Fitness PWA",
       "tools": "Node.js, JavaScript, Strava OAuth API, Weekly Progress & Workout Recommendations, PWA",
-      "image": "/images/projects/strava-coach.svg",
+      "image": "/images/projects/strava-coach.webp",
       "link": "https://coach.rilah.site"
     },
     {
       "title": "Creator Monitor",
       "category": "AI Studio Gallery & Live VPS Monitor",
       "tools": "Node.js, Vanilla JS, Calm Editorial UI, Interactive Preview Dialogs, Live VPS Telemetry",
-      "image": "/images/projects/creator-monitor.svg",
+      "image": "/images/projects/creator-monitor.webp",
       "link": "https://creator.rilah.site"
     },
     {
