@@ -1,7 +1,7 @@
 import { supabase, isRemote } from "../lib/supabase";
 
 const SESSION_KEY = "portfolio:admin-session";
-const STORAGE = typeof localStorage !== "undefined" ? localStorage : sessionStorage;
+const STORAGE = typeof sessionStorage !== "undefined" ? sessionStorage : undefined;
 const demoEmail = (import.meta.env.VITE_DEMO_ADMIN_EMAIL as string) || "admin@local";
 const demoPassword = (import.meta.env.VITE_DEMO_ADMIN_PASSWORD as string) || "admin";
 
@@ -18,27 +18,25 @@ export async function signIn(email: string, password: string): Promise<void> {
     const ok =
       email.trim().toLowerCase() === demoEmail && password === demoPassword;
     if (!ok) throw new Error("Email atau password salah (mode demo).");
-    STORAGE.setItem(SESSION_KEY, "1");
+    STORAGE?.setItem(SESSION_KEY, "1");
     return;
   }
 
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) throw new Error(error.message);
-  // Supabase keeps its own token in localStorage, but this flag helps our check
   if (data.session) {
-    STORAGE.setItem(SESSION_KEY, "1");
+    STORAGE?.setItem(SESSION_KEY, "1");
   }
 }
 
 export async function signOut(): Promise<void> {
-  STORAGE.removeItem(SESSION_KEY);
+  STORAGE?.removeItem(SESSION_KEY);
   await supabase?.auth.signOut();
 }
 
 export async function hasSession(): Promise<boolean> {
-  if (!supabase) return STORAGE.getItem(SESSION_KEY) === "1";
-  // Remote mode needs a real Supabase session: the local flag alone would let
-  // the dashboard look signed in and then write as `anon` (permission denied).
+  if (!supabase) return STORAGE?.getItem(SESSION_KEY) === "1";
+  // Remote mode needs a real Supabase session in this tab's sessionStorage.
   const { data } = await supabase.auth.getSession();
   return data.session !== null;
 }

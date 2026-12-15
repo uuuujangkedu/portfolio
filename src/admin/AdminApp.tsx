@@ -89,7 +89,15 @@ const BrandMark = ({ brand }: { brand: Brand }) =>
     <span className="ad-brand-mark">{brand.mark}</span>
   );
 
-const Login = ({ onDone, brand }: { onDone: () => void; brand: Brand }) => {
+const Login = ({
+  onDone,
+  brand,
+  notice,
+}: {
+  onDone: () => void;
+  brand: Brand;
+  notice?: string;
+}) => {
   const [email, setEmail] = useState(demoMode ? demoCredentials.email : "");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -117,9 +125,10 @@ const Login = ({ onDone, brand }: { onDone: () => void; brand: Brand }) => {
         </span>
         <h1>Masuk Dashboard</h1>
         <p className="ad-login-sub">
-          {demoMode
-            ? "Mode demo: tanpa server, data hanya tersimpan di browser ini."
-            : "Masuk dengan akun admin Supabase kamu."}
+          {notice ||
+            (demoMode
+              ? "Mode demo: tanpa server, data hanya tersimpan di browser ini."
+              : "Masuk dengan akun admin Supabase kamu. Sesi otomatis berakhir saat tab ditutup.")}
         </p>
         <label className="ad-field">
           <span>Email / ID</span>
@@ -173,6 +182,7 @@ const AdminApp = () => {
   const [saved, setSaved] = useState<Content | null>(null);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
+  const [loginNotice, setLoginNotice] = useState("");
   const [showPreview, setShowPreview] = useState(false);
   const [previewKey, setPreviewKey] = useState(0);
   const [siteBrand, setSiteBrand] = useState<Brand>({ mark: "MRF", image: "" });
@@ -200,6 +210,7 @@ const AdminApp = () => {
 
   useEffect(() => {
     if (!signedIn) return;
+    currentEmail().then(setEmail).catch(() => undefined);
     loadContent().then((loaded) => {
       const withAdmin = {
         ...loaded,
@@ -268,9 +279,55 @@ const AdminApp = () => {
     setStatus("Kembali ke bawaan");
   };
 
+  // Auto sign-out after 30 minutes of inactivity to protect forgotten open tabs.
+  useEffect(() => {
+    if (!signedIn) return;
+    const IDLE_MS = 30 * 60 * 1000;
+    let timer = window.setTimeout(() => {
+      signOut().finally(() => {
+        setSignedIn(false);
+        setContent(null);
+        setSaved(null);
+        setLoginNotice("Sesi berakhir otomatis karena tidak ada aktivitas selama 30 menit.");
+      });
+    }, IDLE_MS);
+
+    let lastReset = Date.now();
+    const bump = () => {
+      const now = Date.now();
+      if (now - lastReset < 15_000) return;
+      lastReset = now;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        signOut().finally(() => {
+          setSignedIn(false);
+          setContent(null);
+          setSaved(null);
+          setLoginNotice("Sesi berakhir otomatis karena tidak ada aktivitas selama 30 menit.");
+        });
+      }, IDLE_MS);
+    };
+
+    const events = ["pointerdown", "keydown", "scroll", "mousemove"] as const;
+    events.forEach((ev) => window.addEventListener(ev, bump, { passive: true }));
+    return () => {
+      window.clearTimeout(timer);
+      events.forEach((ev) => window.removeEventListener(ev, bump));
+    };
+  }, [signedIn]);
+
   if (checking) return <div className="ad-login">Memeriksa sesi…</div>;
   if (!signedIn)
-    return <Login onDone={() => setSignedIn(true)} brand={siteBrand} />;
+    return (
+      <Login
+        onDone={() => {
+          setLoginNotice("");
+          setSignedIn(true);
+        }}
+        brand={siteBrand}
+        notice={loginNotice}
+      />
+    );
   if (!content) return <div className="ad-login">Memuat konten…</div>;
 
   const activeSection = sections.find((section) => section.key === page);
