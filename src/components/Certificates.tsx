@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./styles/Certificates.css";
 import { useContent } from "../context/ContentProvider";
+import { safeHref } from "../lib/safeUrl";
 import { MdArrowForward, MdArrowBack } from "react-icons/md";
 
 const Certificates = () => {
@@ -35,7 +36,10 @@ const Certificates = () => {
                 key={`${cert.title}-${index}`}
                 className={`certs-stack-card cert-stack-${offset}`}
                 style={{ zIndex: certificates.length - offset }}
-                onClick={() => offset === 0 && cert.url && window.open(cert.url, "_blank")}
+                onClick={() => {
+                  const href = offset === 0 ? safeHref(cert.url) : undefined;
+                  if (href) window.open(href, "_blank", "noopener,noreferrer");
+                }}
               >
                 {cert.image && (
                   <div className="certs-stack-img-wrap">

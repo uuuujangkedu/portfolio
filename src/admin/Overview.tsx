@@ -33,7 +33,7 @@ const Overview = ({ content, onOpen }: Props) => {
       label: "Judul tab browser diset",
       ok: content.seo.title.trim().length > 0,
       detail: content.seo.title,
-      key: "seo",
+      key: "settings",
     },
     {
       label: "Semua project pakai gambar asli",

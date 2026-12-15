@@ -35,44 +35,6 @@ export type Section = {
 
 export const sections: Section[] = [
   {
-    key: "seo",
-    label: "Judul & SEO",
-    type: "group",
-    fields: [{ key: "title", label: "Judul tab browser", type: "text" }],
-  },
-  {
-    key: "loader",
-    label: "Layar loading",
-    type: "group",
-    fields: [
-      { key: "initials", label: "Inisial di pojok", type: "text" },
-      { key: "marqueeWords", label: "Kata berjalan", type: "strings" },
-      {
-        key: "speed",
-        label: "Kecepatan loading",
-        type: "select",
-        options: ["Santai", "Normal", "Cepat", "Ngebut"],
-      },
-    ],
-  },
-  {
-    key: "navbar",
-    label: "Navbar",
-    type: "group",
-    fields: [
-      { key: "initials", label: "Inisial / logo", type: "text" },
-      {
-        key: "links",
-        label: "Menu",
-        type: "list",
-        fields: [
-          { key: "label", label: "Label", type: "text" },
-          { key: "href", label: "Tujuan (mis. #work)", type: "text" },
-        ],
-      },
-    ],
-  },
-  {
     key: "landing",
     label: "Halaman depan",
     type: "group",
@@ -241,34 +203,6 @@ export const sections: Section[] = [
         note: "Terisi otomatis saat upload PDF baru (bisa tetap diubah manual).",
       },
       { key: "showResume", label: "Tampilkan tombol resume", type: "boolean" },
-    ],
-  },
-  {
-    key: "admin",
-    label: "Tampilan admin",
-    type: "group",
-    fields: [
-      { key: "displayName", label: "Nama di panel", type: "text" },
-      {
-        key: "avatarInitials",
-        label: "Inisial avatar",
-        type: "text",
-        note: "Maksimal 3 huruf.",
-        maxLength: 3,
-      },
-      {
-        key: "brandMark",
-        label: "Inisial brand",
-        type: "text",
-        note: "Maksimal 3 huruf. Dipakai bila foto/ikon brand kosong.",
-        maxLength: 3,
-      },
-      {
-        key: "brandImage",
-        label: "Foto/ikon brand (opsional)",
-        type: "image",
-        note: "Tampil di sidebar admin dan halaman login. Rasio persegi paling rapi.",
-      },
     ],
   },
 ];

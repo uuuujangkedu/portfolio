@@ -20,7 +20,14 @@ export type AiResult = {
 
 export async function getAiHealth(): Promise<AiHealth | null> {
   try {
-    const res = await fetch("/api/ai/health", { cache: "no-store" });
+    const headers: Record<string, string> = {};
+    if (supabase) {
+      const { data } = await supabase.auth.getSession();
+      if (data.session?.access_token) {
+        headers.Authorization = `Bearer ${data.session.access_token}`;
+      }
+    }
+    const res = await fetch("/api/ai/health", { cache: "no-store", headers });
     if (!res.ok) return null;
     return (await res.json()) as AiHealth;
   } catch {

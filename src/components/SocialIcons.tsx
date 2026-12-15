@@ -12,6 +12,7 @@ import { TbNotes } from "react-icons/tb";
 import { useEffect } from "react";
 import HoverLinks from "./HoverLinks";
 import { useContent } from "../context/ContentProvider";
+import { safeHref } from "../lib/safeUrl";
 
 const icons: Record<string, ComponentType> = {
   github: FaGithub,
@@ -79,7 +80,7 @@ const SocialIcons = ({ isMobileInline = false }: { isMobileInline?: boolean }) =
           const Icon = icons[item.icon] ?? FaGithub;
           return (
             <span key={item.url}>
-              <a href={item.url} target="_blank" rel="noreferrer">
+              <a href={safeHref(item.url)} target="_blank" rel="noopener noreferrer">
                 <Icon />
               </a>
             </span>
@@ -90,9 +91,9 @@ const SocialIcons = ({ isMobileInline = false }: { isMobileInline?: boolean }) =
         <>
           <a
             className="resume-button"
-            href={social.resume}
+            href={safeHref(social.resume)}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             title={
               social.resumeUpdated
                 ? `CV / Resume · Updated ${social.resumeUpdated}`

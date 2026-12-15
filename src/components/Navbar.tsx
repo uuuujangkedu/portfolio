@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { useContent } from "../context/ContentProvider";
 import { isFramed } from "../lib/embed";
+import { safeHref } from "../lib/safeUrl";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import { FaGithub, FaInstagram, FaLinkedinIn, FaSpotify, FaStrava, FaYoutube } from "react-icons/fa6";
 import { TbNotes } from "react-icons/tb";
@@ -70,10 +71,28 @@ const Navbar = () => {
 
   // Admin preview frame asks the page to jump to the section being edited.
   useEffect(() => {
+    const ALLOWED_ANCHORS = new Set([
+      "#landingDiv",
+      "#about",
+      ".whatIDO",
+      ".career-section",
+      "#work",
+      "#certificates",
+      "#skills",
+      ".techstack",
+      "#contact",
+      "#social",
+    ]);
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
       const data = event.data as { type?: string; anchor?: string };
-      if (data?.type !== "portfolio:preview-anchor" || !data.anchor) return;
+      if (
+        data?.type !== "portfolio:preview-anchor" ||
+        !data.anchor ||
+        !ALLOWED_ANCHORS.has(data.anchor)
+      ) {
+        return;
+      }
       // scrollTo(selector) is inert here; offset() + scrollTop(pos) lands it.
       const pos = smoother?.offset(data.anchor, "top top");
       if (pos != null) smoother.scrollTop(pos);
@@ -117,7 +136,7 @@ const Navbar = () => {
                 {social.icons.map((item) => {
                   const Icon = icons[item.icon] ?? FaGithub;
                   return (
-                    <a key={item.url} href={item.url} target="_blank" rel="noreferrer" aria-label={item.icon}>
+                    <a key={item.url} href={safeHref(item.url)} target="_blank" rel="noopener noreferrer" aria-label={item.icon}>
                       <Icon />
                     </a>
                   );
@@ -126,9 +145,9 @@ const Navbar = () => {
               {social.showResume && (
                 <a
                   className="nav-resume-button"
-                  href={social.resume}
+                  href={safeHref(social.resume)}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                 >
                   <span>
                     RESUME

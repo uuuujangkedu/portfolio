@@ -1,9 +1,11 @@
 import type { Content } from "../lib/content";
+import { safeHref } from "../lib/safeUrl";
 import "../components/styles/CertCard.css";
 
 type Project = Content["work"][number];
 
 const ProjectCard = ({ project }: { project: Project }) => {
+  const href = safeHref(project.link);
   const body = (
     <>
       <img src={project.image} alt={project.title} loading="lazy" />
@@ -11,13 +13,13 @@ const ProjectCard = ({ project }: { project: Project }) => {
         <span className="info-card-tag">{project.category}</span>
         <h4>{project.title}</h4>
         <h5>{project.tools}</h5>
-        {project.link ? <em className="info-card-link">View project ↗</em> : null}
+        {href ? <em className="info-card-link">View project ↗</em> : null}
       </div>
     </>
   );
 
-  return project.link ? (
-    <a className="info-card" href={project.link} target="_blank" rel="noreferrer">
+  return href ? (
+    <a className="info-card" href={href} target="_blank" rel="noopener noreferrer">
       {body}
     </a>
   ) : (

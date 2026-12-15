@@ -9,11 +9,9 @@ const WhatIDo = () => {
   const setRef = (el: HTMLDivElement | null, index: number) => {
     containerRef.current[index] = el;
   };
+
   useEffect(() => {
     if (!ScrollTrigger.isTouch) return;
-    // One handler per card, kept so cleanup can actually remove it. A fresh
-    // closure in cleanup (or a second StrictMode mount) left the listener
-    // attached twice, so each tap toggled the card open *and* closed again.
     const bound = containerRef.current.flatMap((container) => {
       if (!container) return [];
       container.classList.remove("what-noTouch");
@@ -26,7 +24,10 @@ const WhatIDo = () => {
         container.removeEventListener("click", handler)
       );
     };
-  }, []);
+  }, [whatIDo.length]);
+
+  if (!whatIDo.length) return null;
+
   return (
     <div className="whatIDO">
       <div className="what-box">
@@ -61,82 +62,54 @@ const WhatIDo = () => {
               />
             </svg>
           </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 0)}
-          >
-            <div className="what-border1">
-              <svg height="100%">
-                <line
-                  x1="0"
-                  y1="0"
-                  x2="100%"
-                  y2="0"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-                <line
-                  x1="0"
-                  y1="100%"
-                  x2="100%"
-                  y2="100%"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-              </svg>
-            </div>
-            <div className="what-corner"></div>
+          {whatIDo.map((item, idx) => (
+            <div
+              key={`${item.title}-${idx}`}
+              className="what-content what-noTouch"
+              ref={(el) => setRef(el, idx)}
+            >
+              <div className="what-border1">
+                <svg height="100%">
+                  {idx === 0 && (
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="100%"
+                      y2="0"
+                      stroke="white"
+                      strokeWidth="2"
+                      strokeDasharray="6,6"
+                    />
+                  )}
+                  <line
+                    x1="0"
+                    y1="100%"
+                    x2="100%"
+                    y2="100%"
+                    stroke="white"
+                    strokeWidth="2"
+                    strokeDasharray="6,6"
+                  />
+                </svg>
+              </div>
+              <div className="what-corner"></div>
 
-            <div className="what-content-in">
-              <h3>{whatIDo[0].title}</h3>
-              <h4>{whatIDo[0].subtitle}</h4>
-              <p>{whatIDo[0].description}</p>
-              <h5>Skillset & tools</h5>
-              <div className="what-content-flex">
-                {whatIDo[0].tags.map((tag) => (
-                  <div className="what-tags" key={tag}>
-                    {tag}
-                  </div>
-                ))}
+              <div className="what-content-in">
+                <h3>{item.title}</h3>
+                <h4>{item.subtitle}</h4>
+                <p>{item.description}</p>
+                <h5>Skillset &amp; tools</h5>
+                <div className="what-content-flex">
+                  {(item.tags ?? []).map((tag) => (
+                    <div className="what-tags" key={tag}>
+                      {tag}
+                    </div>
+                  ))}
+                </div>
+                <div className="what-arrow"></div>
               </div>
-              <div className="what-arrow"></div>
             </div>
-          </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 1)}
-          >
-            <div className="what-border1">
-              <svg height="100%">
-                <line
-                  x1="0"
-                  y1="100%"
-                  x2="100%"
-                  y2="100%"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-              </svg>
-            </div>
-            <div className="what-corner"></div>
-            <div className="what-content-in">
-              <h3>{whatIDo[1].title}</h3>
-              <h4>{whatIDo[1].subtitle}</h4>
-              <p>{whatIDo[1].description}</p>
-              <h5>Skillset & tools</h5>
-              <div className="what-content-flex">
-                {whatIDo[1].tags.map((tag) => (
-                  <div className="what-tags" key={tag}>
-                    {tag}
-                  </div>
-                ))}
-              </div>
-              <div className="what-arrow"></div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>

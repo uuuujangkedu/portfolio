@@ -1,6 +1,7 @@
 import { MdArrowOutward, MdCopyright, MdArrowUpward } from "react-icons/md";
 import { useContent } from "../context/ContentProvider";
 import { getSiteUpdatedLabel } from "../lib/content";
+import { safeHref } from "../lib/safeUrl";
 import "./styles/Contact.css";
 
 const Contact = () => {
@@ -25,9 +26,9 @@ const Contact = () => {
             <h4>{contact.connectHeading}</h4>
             <p>
               <a
-                href={contact.connectLink.url}
+                href={safeHref(contact.connectLink.url)}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 data-cursor="disable"
               >
                 {contact.connectLink.label}
@@ -42,16 +43,16 @@ const Contact = () => {
           </div>
           <div className="contact-box">
             <h4>{contact.socialHeading}</h4>
-            {contact.socials.map((social) => (
+            {contact.socials.map((item) => (
               <a
-                key={social.label}
-                href={social.url}
+                key={item.label}
+                href={safeHref(item.url)}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 data-cursor="disable"
                 className="contact-social"
               >
-                {social.label} <MdArrowOutward />
+                {item.label} <MdArrowOutward />
               </a>
             ))}
           </div>
@@ -70,9 +71,9 @@ const Contact = () => {
                 )}
                 {social.showResume && resumeUpdated && (
                   <a
-                    href={social.resume}
+                    href={safeHref(social.resume)}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     data-cursor="disable"
                   >
                     CV / Resume updated · {resumeUpdated} <MdArrowOutward />

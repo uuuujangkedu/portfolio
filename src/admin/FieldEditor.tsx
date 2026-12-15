@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Field } from "../data/schema";
 import { formatDateLabel } from "../lib/content";
+import { safeHref } from "../lib/safeUrl";
 import { uploadPdf } from "../lib/uploadFile";
 import ImageCropper from "./ImageCropper";
 
@@ -478,12 +479,12 @@ const FileField = ({ field, value, onChange, onSiblingPatch }: Props) => {
             }}
           />
         </label>
-        {value ? (
+        {safeHref(String(value ?? "")) ? (
           <a
             className="ad-file-open"
-            href={String(value)}
+            href={safeHref(String(value ?? ""))}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             Buka ↗
           </a>

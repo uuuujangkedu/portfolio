@@ -291,12 +291,18 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || "/", `http://${HOST}:${PORT}`);
 
   if (req.method === "GET" && url.pathname === "/api/ai/health") {
-    return json(res, 200, {
-      ok: true,
-      configured: Boolean(AI_API_KEY),
-      provider: AI_PROVIDER,
-      model: AI_MODEL,
-    });
+    if (req.headers.authorization) {
+      const auth = await verifyAdminToken(req.headers.authorization);
+      if (auth.ok) {
+        return json(res, 200, {
+          ok: true,
+          configured: Boolean(AI_API_KEY),
+          provider: AI_PROVIDER,
+          model: AI_MODEL,
+        });
+      }
+    }
+    return json(res, 200, { ok: true });
   }
 
   if (req.method !== "POST" || url.pathname !== "/api/ai") {

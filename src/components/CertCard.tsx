@@ -1,7 +1,9 @@
 import type { Certificate } from "../lib/content";
+import { safeHref } from "../lib/safeUrl";
 import "./styles/CertCard.css";
 
 const CertCard = ({ cert }: { cert: Certificate }) => {
+  const href = safeHref(cert.url);
   const body = (
     <>
       {cert.image ? <img src={cert.image} alt="" loading="lazy" /> : null}
@@ -9,13 +11,13 @@ const CertCard = ({ cert }: { cert: Certificate }) => {
         <span className="info-card-tag">{cert.year}</span>
         <h4>{cert.title}</h4>
         <h5>{cert.issuer}</h5>
-        {cert.url ? <em className="info-card-link">View credential ↗</em> : null}
+        {href ? <em className="info-card-link">View credential ↗</em> : null}
       </div>
     </>
   );
 
-  return cert.url ? (
-    <a className="info-card" href={cert.url} target="_blank" rel="noreferrer">
+  return href ? (
+    <a className="info-card" href={href} target="_blank" rel="noopener noreferrer">
       {body}
     </a>
   ) : (

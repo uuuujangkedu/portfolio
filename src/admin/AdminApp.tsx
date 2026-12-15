@@ -5,14 +5,11 @@ import {
   MdBadge,
   MdBuild,
   MdContacts,
-  MdDashboard,
   MdHomeWork,
-  MdHourglassEmpty,
   MdLayers,
-  MdMenu,
   MdMoreHoriz,
   MdPerson,
-  MdSearch,
+  MdSettings,
   MdShare,
   MdTimeline,
   MdVerified,
@@ -26,6 +23,7 @@ import { FieldEditor } from "./FieldEditor";
 import LanyardEditor from "./LanyardEditor";
 import Overview from "./Overview";
 import Preview from "./Preview";
+import SiteSettingsEditor from "./SiteSettingsEditor";
 import { Field, sections, type Section } from "../data/schema";
 import {
   currentEmail,
@@ -44,9 +42,6 @@ import {
 import "./admin.css";
 
 const icons: Record<string, ComponentType> = {
-  seo: MdSearch,
-  loader: MdHourglassEmpty,
-  navbar: MdMenu,
   landing: MdHomeWork,
   about: MdPerson,
   whatIDo: MdBuild,
@@ -57,7 +52,6 @@ const icons: Record<string, ComponentType> = {
   techStack: MdLayers,
   contact: MdContacts,
   social: MdShare,
-  admin: MdDashboard,
 };
 
 const PRIMARY_ORDER = [
@@ -72,7 +66,7 @@ const PRIMARY_ORDER = [
   "social",
 ];
 
-const ADVANCED_KEYS = new Set(["techStack", "navbar", "loader", "seo", "admin"]);
+const ADVANCED_KEYS = new Set(["settings", "techStack"]);
 
 const initialsOf = (name: string) =>
   name
@@ -343,8 +337,8 @@ const AdminApp = () => {
     sections.find((s) => s.key === key)
   ).filter((s): s is Section => Boolean(s));
 
-  const advancedSections: Section[] = sections.filter((s) =>
-    ADVANCED_KEYS.has(s.key)
+  const advancedSections: Section[] = sections.filter(
+    (s) => s.key === "techStack"
   );
 
   const admin = (content as Partial<Content>).admin;
@@ -431,7 +425,17 @@ const AdminApp = () => {
             open={ADVANCED_KEYS.has(page) || undefined}
           >
             <summary>Pengaturan lanjutan</summary>
-            <div className="ad-nav-sub">{advancedSections.map(renderNavButton)}</div>
+            <div className="ad-nav-sub">
+              <button
+                type="button"
+                className={page === "settings" ? "active" : ""}
+                onClick={() => setPage("settings")}
+              >
+                <MdSettings />
+                <span>Pengaturan situs</span>
+              </button>
+              {advancedSections.map(renderNavButton)}
+            </div>
           </details>
         </nav>
 
@@ -461,15 +465,17 @@ const AdminApp = () => {
                   ? "Foto Lanyard"
                   : page === "ai"
                     ? "Asisten AI"
-                    : activeSection
-                      ? activeSection.label
-                      : "Beranda"}
+                    : page === "settings"
+                      ? "Pengaturan situs"
+                      : activeSection
+                        ? activeSection.label
+                        : "Beranda"}
               </span>
             )}
           </div>
 
           <div className="ad-topbar-actions">
-            {page !== "overview" && page !== "ai" && (
+            {page !== "overview" && page !== "ai" && page !== "settings" && (
               <button
                 type="button"
                 className={`ad-ghost${showPreview ? " is-active" : ""}`}
@@ -497,12 +503,6 @@ const AdminApp = () => {
                 <MdMoreHoriz />
               </summary>
               <div className="ad-more-panel">
-                <button
-                  type="button"
-                  onClick={() => window.location.reload()}
-                >
-                  Muat ulang halaman
-                </button>
                 <button type="button" className="ad-danger-item" onClick={reset}>
                   Reset ke konten bawaan
                 </button>
@@ -532,6 +532,17 @@ const AdminApp = () => {
               setPage("about");
             }}
           />
+        ) : page === "settings" ? (
+          <div className="ad-page ad-page-narrow">
+            <header className="ad-page-head">
+              <h1>Pengaturan situs</h1>
+              <p>
+                Atur judul tab, inisial logo, layar loading, dan tautan navbar
+                lalu tekan Simpan (Ctrl+S).
+              </p>
+            </header>
+            <SiteSettingsEditor content={content} onChange={setContent} />
+          </div>
         ) : page === "lanyard" ? (
           <div
             className={

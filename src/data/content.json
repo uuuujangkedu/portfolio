@@ -9,8 +9,6 @@
   },
   "navbar": {
     "initials": "MRF",
-    "connectUrl": "https://www.linkedin.com/in/muhammad-riszki-fadhillah-7289b3285/",
-    "connectLabel": "linkedin.com/in/muhammad-riszki-fadhillah",
     "links": [
       { "label": "ABOUT", "href": "#about" },
       { "label": "WORKS", "href": "#work" },
