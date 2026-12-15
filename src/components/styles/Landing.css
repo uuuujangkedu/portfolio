@@ -659,8 +659,8 @@ h2.landing-info-h2 {
   .landing-intro {
     top: 64%;
     left: auto;
-    right: 66%;
-    max-width: none;
+    right: 65%;
+    max-width: 34%;
     transform: translate(0%, -50%);
   }
 
@@ -671,18 +671,29 @@ h2.landing-info-h2 {
     text-align: left;
     transform: translate(0%, -50%);
     right: auto;
-    left: 66%;
+    left: 62%;
+    max-width: 38%;
+  }
+
+  .landing-info h3 {
+    font-size: clamp(18px, 1.8vw, 30px);
   }
 
   .landing-info h2 {
     justify-content: flex-start;
-    margin-top: -16px;
-    margin-left: 16px;
+    margin-top: -10px;
+    margin-left: 8px;
+    font-size: clamp(24px, 2.75vw, 48px);
+    line-height: 1.15;
+    letter-spacing: 1px;
   }
 
   h2.landing-info-h2 {
-    margin-left: -4px;
+    margin-left: -2px;
     width: auto;
+    font-size: clamp(28px, 3.2vw, 56px);
+    line-height: 1.1;
+    letter-spacing: 1px;
   }
 }
 
@@ -698,7 +709,8 @@ h2.landing-info-h2 {
   .landing-intro {
     top: 64%;
     left: auto;
-    right: 70%;
+    right: 67%;
+    max-width: 32%;
     transform: translate(0%, -50%);
   }
 
@@ -709,30 +721,31 @@ h2.landing-info-h2 {
     text-align: left;
     transform: translate(0%, -50%);
     right: auto;
-    left: 70%;
+    left: 63%;
+    max-width: 37%;
   }
 }
 
 @media screen and (min-width: 1600px) {
   .landing-intro h2 {
-    font-size: 35px;
+    font-size: 32px;
   }
 
   .landing-intro h1 {
-    font-size: 60px;
-    line-height: 55px;
+    font-size: 54px;
+    line-height: 52px;
   }
 
   .landing-info h3 {
-    font-size: 35px;
+    font-size: 30px;
   }
 
   .landing-info h2 {
-    font-size: 65px;
-    line-height: 62px;
+    font-size: 48px;
+    line-height: 52px;
   }
 
   h2.landing-info-h2 {
-    font-size: 75px;
+    font-size: 56px;
   }
 }
