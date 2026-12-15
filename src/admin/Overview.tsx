@@ -1,14 +1,11 @@
-import { sections } from "../data/schema";
 import type { Content } from "../lib/content";
+import { getSiteUpdatedLabel } from "../lib/content";
 import { isRemote } from "../lib/supabase";
 
 type Props = {
   content: Content;
   onOpen: (key: string) => void;
 };
-
-const countOf = (value: unknown) =>
-  Array.isArray(value) ? value.length : undefined;
 
 const Overview = ({ content, onOpen }: Props) => {
   const socials = [...content.social.icons, ...content.contact.socials];
@@ -18,42 +15,18 @@ const Overview = ({ content, onOpen }: Props) => {
   const placeholderImages = content.work.filter((project) =>
     project.image.includes("placeholder")
   ).length;
-
-  const tiles = [
-    {
-      label: "Bagian konten",
-      value: String(sections.length),
-      hint: "Semua bisa diedit di menu kiri",
-    },
-    {
-      label: "Project tampil",
-      value: String(content.work.length),
-      hint: `${placeholderImages} masih pakai gambar placeholder`,
-    },
-    {
-      label: "Pengalaman",
-      value: String(content.career.length),
-      hint: "Kartu di timeline Career",
-    },
-    {
-      label: "Sertifikat",
-      value: String(content.certificates.length),
-      hint: "Kartu di bagian Certificates",
-    },
-    {
-      label: "Tautan sosial",
-      value: String(socials.length),
-      hint: "Ikon navbar + daftar Contact",
-    },
-  ];
+  const siteUpdated = getSiteUpdatedLabel(content.contact.siteUpdated);
+  const resumeUpdated = content.social.resumeUpdated?.trim() || "Belum diisi";
 
   const checks = [
     {
-      label: "Nama dan peran terisi",
+      label: "Nama & peran hero terisi",
       ok: Boolean(
-        content.landing.firstName && content.landing.rolePrimary && content.landing.roleSecondary
+        content.landing.firstName &&
+          content.landing.rolePrimary &&
+          content.landing.roleSecondary
       ),
-      detail: `${content.landing.firstName} · ${content.landing.rolePrimary} / ${content.landing.roleSecondary}`,
+      detail: `${content.landing.firstName.trim()} · ${content.landing.roleIntro}`,
       key: "landing",
     },
     {
@@ -63,197 +36,180 @@ const Overview = ({ content, onOpen }: Props) => {
       key: "seo",
     },
     {
-      label: "Setiap project punya gambar asli",
+      label: "Semua project pakai gambar asli",
       ok: placeholderImages === 0,
       detail:
         placeholderImages === 0
-          ? "Semua gambar sudah diganti"
-          : `${placeholderImages} project masih /images/placeholder.webp`,
+          ? "Tidak ada placeholder"
+          : `${placeholderImages} masih placeholder`,
       key: "work",
     },
     {
-      label: "Setiap project punya link",
+      label: "Semua project punya link",
       ok: content.work.every((project) => project.link.trim().length > 0),
       detail: `${content.work.filter((p) => p.link.trim()).length}/${content.work.length} terisi`,
       key: "work",
     },
     {
-      label: "Tombol resume tampil",
+      label: "Tombol CV / Resume aktif",
       ok: content.social.showResume,
       detail: content.social.showResume
-        ? content.social.resume
-        : "Dimatikan di bagian Ikon sosial",
+        ? `${content.social.resume} (${resumeUpdated})`
+        : "Dimatikan",
       key: "social",
     },
     {
-      label: "Semua tautan pakai http(s)",
+      label: "Tautan sosial valid",
       ok: socials.every((item) => /^https?:\/\//.test(item.url)),
       detail: `${socials.filter((s) => /^https?:\/\//.test(s.url)).length}/${socials.length} valid`,
       key: "contact",
     },
     {
-      label: "Kontak punya status",
+      label: "Status ketersediaan terisi",
       ok: content.contact.status.trim().length > 0,
       detail: content.contact.status,
       key: "contact",
     },
-    {
-      label: "Tag keahlian terisi",
-      ok: content.whatIDo.every((item) => item.tags.length > 0),
-      detail: `${content.whatIDo.reduce((sum, item) => sum + item.tags.length, 0)} tag di ${content.whatIDo.length} kartu`,
-      key: "whatIDo",
-    },
   ];
 
-  // Only meaningful once there is something to check.
   if (content.certificates.length) {
     const valid = content.certificates.filter((cert) =>
       /^https?:\/\//.test(cert.url)
     ).length;
     checks.push({
-      label: "Setiap sertifikat punya link kredensial",
+      label: "Link kredensial sertifikat valid",
       ok: valid === content.certificates.length,
       detail: `${valid}/${content.certificates.length} valid`,
       key: "certificates",
     });
   }
 
-  const issues = checks.filter((check) => !check.ok).length;
+  const failing = checks.filter((check) => !check.ok);
+
+  const quickActions = [
+    {
+      key: "work",
+      title: "Project",
+      meta: `${content.work.length} tampil`,
+      desc: "Tambah, urutkan, atau ganti gambar project",
+    },
+    {
+      key: "certificates",
+      title: "Sertifikat",
+      meta: `${content.certificates.length} item`,
+      desc: "Kelola kartu sertifikat & link kredensial",
+    },
+    {
+      key: "social",
+      title: "CV & Tautan Sosial",
+      meta: `CV · ${resumeUpdated}`,
+      desc: "Atur link resume, tanggal update CV, dan ikon sosial",
+    },
+    {
+      key: "landing",
+      title: "Profil & Halaman Depan",
+      meta: content.landing.roleIntro || "Hero",
+      desc: "Ubah nama, peran, dan foto lanyard",
+    },
+  ];
 
   return (
-    <div className="ad-page">
+    <div className="ad-page ad-page-narrow">
       <header className="ad-page-head ad-page-head-row">
         <div>
-          <h1>BERANDA</h1>
+          <h1>Beranda</h1>
           <p>
-            Halo, <strong>{displayName}</strong>. Ini isi portofolio kamu
-            sekarang.
+            Halo, <strong>{displayName}</strong> ·{" "}
+            {isRemote() ? "Tersinkron ke Supabase" : "Mode demo lokal"}
+            {siteUpdated ? ` · Update terakhir ${siteUpdated}` : ""}
           </p>
         </div>
-        <span className={issues ? "ad-chip ad-chip-warn" : "ad-chip"}>
-          {issues === 0 ? "Semua siap" : `${issues} hal perlu dilengkapi`}
+        <span className={failing.length ? "ad-chip ad-chip-warn" : "ad-chip"}>
+          {failing.length === 0
+            ? "Semua siap"
+            : `${failing.length} perlu dilengkapi`}
         </span>
       </header>
 
-      <div className="ad-cards">
-        {tiles.map((tile) => (
-          <div className="ad-card ad-stat" key={tile.label}>
-            <span className="ad-stat-label">{tile.label}</span>
-            <span className="ad-stat-value">{tile.value}</span>
-            <span className="ad-stat-hint">{tile.hint}</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="ad-split">
-        <section className="ad-card">
+      {failing.length > 0 && (
+        <section className="ad-card ad-card-warn">
           <div className="ad-card-head">
             <div>
-              <h2>Peta konten</h2>
-              <p>Klik bagian untuk mengubah isinya</p>
+              <h2>Perlu perhatian</h2>
+              <p>Klik baris untuk langsung melengkapi</p>
             </div>
-            <span className="ad-chip">
-              {isRemote() ? "Supabase" : "Demo lokal"}
-            </span>
           </div>
-          <div className="ad-map">
-            {sections.map((section) => {
-              const value = (content as Record<string, unknown>)[section.key];
-              const count = countOf(value);
-              return (
-                <button
-                  type="button"
-                  className="ad-map-card"
-                  key={section.key}
-                  onClick={() => onOpen(section.key)}
-                >
-                  <strong>{section.label}</strong>
-                  <span>{count === undefined ? "teks" : `${count} item`}</span>
-                  <em>Ubah →</em>
+          <ul className="ad-checks">
+            {failing.map((check) => (
+              <li key={check.label}>
+                <button type="button" onClick={() => onOpen(check.key)}>
+                  <span className="ad-dot warn" />
+                  <strong>{check.label}</strong>
+                  <span className="ad-check-detail">{check.detail}</span>
                 </button>
-              );
-            })}
-          </div>
+              </li>
+            ))}
+          </ul>
         </section>
+      )}
 
-        <div className="ad-col">
-          <section className="ad-card">
-            <div className="ad-card-head">
-              <div>
-                <h2>Pratinjau hero</h2>
-                <p>Tampilan halaman depan situs</p>
+      <section className="ad-section-block">
+        <div className="ad-section-label">Aksi cepat</div>
+        <div className="ad-quick-grid">
+          {quickActions.map((action) => (
+            <button
+              type="button"
+              className="ad-quick-card"
+              key={action.key}
+              onClick={() => onOpen(action.key)}
+            >
+              <div className="ad-quick-top">
+                <strong>{action.title}</strong>
+                <span>{action.meta}</span>
               </div>
-              <button
-                type="button"
-                className="ad-link"
-                onClick={() => onOpen("landing")}
-              >
-                Ubah
-              </button>
-            </div>
-            <div className="ad-hero">
-              <span>{content.landing.greeting}</span>
-              <strong>
-                {content.landing.firstName} {content.landing.lastName}
-              </strong>
-              <span className="ad-hero-role">
-                {content.landing.roleIntro} {content.landing.rolePrimary} /{" "}
-                {content.landing.roleSecondary}
-              </span>
-            </div>
-            <dl className="ad-kv">
-              <dt>Judul tab</dt>
-              <dd>{content.seo.title}</dd>
-              <dt>Inisial</dt>
-              <dd>
-                navbar {content.navbar.initials} · loader{" "}
-                {content.loader.initials}
-              </dd>
-              <dt>Lokasi</dt>
-              <dd>{content.contact.status}</dd>
-            </dl>
-          </section>
-
-          <section className="ad-card">
-            <div className="ad-card-head">
-              <div>
-                <h2>Project terbaru</h2>
-                <p>Urutan carousel My Work</p>
-              </div>
-              <button
-                type="button"
-                className="ad-link"
-                onClick={() => onOpen("work")}
-              >
-                Kelola
-              </button>
-            </div>
-            <ul className="ad-list">
-              {content.work.slice(0, 3).map((project, index) => (
-                <li key={project.title + index}>
-                  <img src={project.image} alt="" />
-                  <div>
-                    <strong>{project.title}</strong>
-                    <span>{project.category}</span>
-                  </div>
-                  <span className="ad-badge">0{index + 1}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+              <p>{action.desc}</p>
+            </button>
+          ))}
         </div>
-      </div>
+      </section>
 
       <section className="ad-card">
         <div className="ad-card-head">
           <div>
-            <h2>Pemeriksaan konten</h2>
-            <p>Dihitung dari isi yang tersimpan sekarang</p>
+            <h2>Project tampil</h2>
+            <p>Urutan slide di bagian My Works</p>
           </div>
-          <span className={issues ? "ad-chip ad-chip-warn" : "ad-chip"}>
-            {checks.length - issues}/{checks.length} lolos
-          </span>
+          <button
+            type="button"
+            className="ad-link"
+            onClick={() => onOpen("work")}
+          >
+            Kelola semua →
+          </button>
         </div>
+        <ul className="ad-list">
+          {content.work.slice(0, 4).map((project, index) => (
+            <li key={project.title + index}>
+              <img src={project.image} alt="" />
+              <div>
+                <strong>{project.title}</strong>
+                <span>{project.category}</span>
+              </div>
+              <span className="ad-index">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <details className="ad-drawer">
+        <summary>
+          <span>Pemeriksaan konten</span>
+          <span className="ad-drawer-meta">
+            {checks.length - failing.length}/{checks.length} lolos
+          </span>
+        </summary>
         <ul className="ad-checks">
           {checks.map((check) => (
             <li key={check.label}>
@@ -265,7 +221,7 @@ const Overview = ({ content, onOpen }: Props) => {
             </li>
           ))}
         </ul>
-      </section>
+      </details>
     </div>
   );
 };

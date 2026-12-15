@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { ComponentType } from "react";
 import {
   MdBuild,
@@ -8,19 +8,29 @@ import {
   MdHourglassEmpty,
   MdLayers,
   MdMenu,
+  MdMoreHoriz,
   MdPerson,
   MdSearch,
   MdShare,
   MdTimeline,
   MdVerified,
+  MdVisibility,
+  MdVisibilityOff,
   MdWorkspacePremium,
   MdWork,
 } from "react-icons/md";
 import { FieldEditor } from "./FieldEditor";
 import Overview from "./Overview";
 import Preview from "./Preview";
-import { Field, sections } from "../data/schema";
-import { currentEmail, demoCredentials, demoMode, hasSession, signIn, signOut } from "../lib/adminAuth";
+import { Field, sections, type Section } from "../data/schema";
+import {
+  currentEmail,
+  demoCredentials,
+  demoMode,
+  hasSession,
+  signIn,
+  signOut,
+} from "../lib/adminAuth";
 import {
   loadContent,
   resetContent,
@@ -46,6 +56,20 @@ const icons: Record<string, ComponentType> = {
   admin: MdDashboard,
 };
 
+const PRIMARY_ORDER = [
+  "work",
+  "certificates",
+  "career",
+  "skills",
+  "landing",
+  "about",
+  "whatIDo",
+  "contact",
+  "social",
+];
+
+const ADVANCED_KEYS = new Set(["techStack", "navbar", "loader", "seo", "admin"]);
+
 const initialsOf = (name: string) =>
   name
     .split(/[\s@.]+/)
@@ -56,7 +80,6 @@ const initialsOf = (name: string) =>
 
 type Brand = { mark: string; image: string };
 
-// Admin chrome shows the uploaded brand image, or the initials when none is set.
 const BrandMark = ({ brand }: { brand: Brand }) =>
   brand.image ? (
     <span className="ad-brand-mark">
@@ -95,8 +118,8 @@ const Login = ({ onDone, brand }: { onDone: () => void; brand: Brand }) => {
         <h1>Masuk Dashboard</h1>
         <p className="ad-login-sub">
           {demoMode
-            ? "Mode demo: tanpa server, data hanya di browser ini."
-            : "Masuk dengan akun admin yang kamu buat di Supabase."}
+            ? "Mode demo: tanpa server, data hanya tersimpan di browser ini."
+            : "Masuk dengan akun admin Supabase kamu."}
         </p>
         <label className="ad-field">
           <span>Email / ID</span>
@@ -117,23 +140,21 @@ const Login = ({ onDone, brand }: { onDone: () => void; brand: Brand }) => {
           />
         </label>
         {error ? <p className="ad-error">{error}</p> : null}
-        <button type="submit" className="ad-primary" disabled={busy}>
+        <button type="submit" className="ad-primary ad-full" disabled={busy}>
           {busy ? "Masuk…" : "Masuk"}
         </button>
 
         {demoMode ? (
           <div className="ad-login-note">
-            <strong>Catatan — akun demo</strong>
+            <strong>Akun demo</strong>
             <dl>
-              <dt>ID / Email</dt>
+              <dt>Email</dt>
               <dd>{demoCredentials.email}</dd>
               <dt>Password</dt>
               <dd>{demoCredentials.password}</dd>
             </dl>
             <span>
-              Mode demo tanpa server: kredensial ini ikut terkirim ke browser
-              siapa pun, jadi bukan pengaman. Untuk login sungguhan, isi{" "}
-              <code>VITE_SUPABASE_URL</code> dan{" "}
+              Untuk login sungguhan, isi <code>VITE_SUPABASE_URL</code> dan{" "}
               <code>VITE_SUPABASE_ANON_KEY</code>.
             </span>
           </div>
@@ -152,9 +173,8 @@ const AdminApp = () => {
   const [saved, setSaved] = useState<Content | null>(null);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
+  const [showPreview, setShowPreview] = useState(false);
   const [previewKey, setPreviewKey] = useState(0);
-  // The login card is shown before any content is loaded, so its branding is
-  // read up front (site_content allows public reads).
   const [siteBrand, setSiteBrand] = useState<Brand>({ mark: "MRF", image: "" });
 
   useEffect(() => {
@@ -181,8 +201,6 @@ const AdminApp = () => {
   useEffect(() => {
     if (!signedIn) return;
     loadContent().then((loaded) => {
-      // Rows saved before the admin-chrome fields existed have no `admin`, so
-      // seed it from the site itself instead of showing blank inputs.
       const withAdmin = {
         ...loaded,
         admin: (loaded as Partial<Content>).admin ?? {
@@ -201,7 +219,7 @@ const AdminApp = () => {
 
   const dirty = content !== null && saved !== null && content !== saved;
 
-  const save = async () => {
+  const save = useCallback(async () => {
     if (!content) return;
     setStatus("Menyimpan…");
     setError("");
@@ -218,6 +236,24 @@ const AdminApp = () => {
       );
       setStatus("");
     }
+  }, [content]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+        event.preventDefault();
+        if (dirty) save();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [dirty, save]);
+
+  const discard = () => {
+    if (!saved) return;
+    setContent(saved);
+    setStatus("Perubahan dibatalkan");
+    setError("");
   };
 
   const reset = async () => {
@@ -233,13 +269,22 @@ const AdminApp = () => {
   };
 
   if (checking) return <div className="ad-login">Memeriksa sesi…</div>;
-  if (!signedIn) return <Login onDone={() => setSignedIn(true)} brand={siteBrand} />;
+  if (!signedIn)
+    return <Login onDone={() => setSignedIn(true)} brand={siteBrand} />;
   if (!content) return <div className="ad-login">Memuat konten…</div>;
 
   const activeSection = sections.find((section) => section.key === page);
   const sectionValue = activeSection
     ? (content as Record<string, unknown>)[activeSection.key]
     : undefined;
+
+  const primarySections: Section[] = PRIMARY_ORDER.map((key) =>
+    sections.find((s) => s.key === key)
+  ).filter((s): s is Section => Boolean(s));
+
+  const advancedSections: Section[] = sections.filter((s) =>
+    ADVANCED_KEYS.has(s.key)
+  );
 
   const admin = (content as Partial<Content>).admin;
   const brandMark = admin?.brandMark?.trim() || content.loader.initials;
@@ -252,60 +297,75 @@ const AdminApp = () => {
     admin?.avatarInitials?.trim() ||
     initialsOf(`${content.landing.firstName} ${content.landing.lastName}`);
 
+  const renderNavButton = (section: Section) => {
+    const Icon = icons[section.key] ?? MdBuild;
+    const raw = (content as Record<string, unknown>)[section.key];
+    const count = Array.isArray(raw)
+      ? raw.length
+      : section.key === "skills" && Array.isArray(content.skills.items)
+        ? content.skills.items.length
+        : undefined;
+
+    return (
+      <button
+        type="button"
+        key={section.key}
+        className={page === section.key ? "active" : ""}
+        onClick={() => setPage(section.key)}
+      >
+        <Icon />
+        <span>{section.label}</span>
+        {count !== undefined ? (
+          <span className="ad-nav-count">{count}</span>
+        ) : null}
+      </button>
+    );
+  };
+
   return (
     <div className="ad-shell">
       <aside className="ad-side">
         <div className="ad-brand">
           <BrandMark brand={brand} />
-          <span className="ad-brand-name">Portfolio Admin</span>
-        </div>
-
-        <div className="ad-user">
-          <span className="ad-avatar">{avatarInitials}</span>
-          <div>
-            <strong>{displayName}</strong>
-            <span className="ad-user-mail">{email}</span>
-            <span className="ad-role">ADMIN</span>
+          <div className="ad-brand-meta">
+            <span className="ad-brand-name">Portfolio Admin</span>
+            <span className="ad-user-mail">{email || displayName}</span>
           </div>
+          <span className="ad-avatar" aria-hidden>
+            {avatarInitials}
+          </span>
         </div>
 
-        <nav>
+        <nav aria-label="Menu konten">
           <button
             type="button"
             className={page === "overview" ? "active" : ""}
             onClick={() => setPage("overview")}
           >
-            <MdHomeWork /> BERANDA
+            <MdHomeWork />
+            <span>Beranda</span>
           </button>
-          {sections.map((section) => {
-            const Icon = icons[section.key] ?? MdBuild;
-            const count = Array.isArray(
-              (content as Record<string, unknown>)[section.key]
-            )
-              ? ((content as Record<string, unknown>)[section.key] as unknown[])
-                  .length
-              : undefined;
-            return (
-              <button
-                type="button"
-                key={section.key}
-                className={page === section.key ? "active" : ""}
-                onClick={() => setPage(section.key)}
-              >
-                <Icon /> {section.label}
-                {count !== undefined ? (
-                  <span className="ad-nav-count">{count}</span>
-                ) : null}
-              </button>
-            );
-          })}
+
+          <div className="ad-nav-group-label">Konten utama</div>
+          {primarySections.map(renderNavButton)}
+
+          <details
+            className="ad-nav-details"
+            open={ADVANCED_KEYS.has(page) || undefined}
+          >
+            <summary>Pengaturan lanjutan</summary>
+            <div className="ad-nav-sub">{advancedSections.map(renderNavButton)}</div>
+          </details>
         </nav>
 
         <div className="ad-side-foot">
           <a href="/" target="_blank" rel="noreferrer">
-            ↗ Web Portfolio
+            Buka situs ↗
           </a>
-          <button type="button" onClick={() => signOut().then(() => setSignedIn(false))}>
+          <button
+            type="button"
+            onClick={() => signOut().then(() => setSignedIn(false))}
+          >
             Keluar
           </button>
         </div>
@@ -313,25 +373,64 @@ const AdminApp = () => {
 
       <main className="ad-main">
         <div className="ad-topbar">
-          {status ? <span className="ad-status">{status}</span> : null}
-          {dirty ? <span className="ad-badge ad-badge-warn">Belum disimpan</span> : null}
-          <button type="button" onClick={() => window.location.reload()}>
-            Muat ulang
-          </button>
-          <button type="button" className="ad-danger" onClick={reset}>
-            Reset
-          </button>
-          <button type="button" className="ad-primary" onClick={save} disabled={!dirty}>
-            Simpan
-          </button>
+          <div className="ad-topbar-left">
+            {dirty ? (
+              <span className="ad-dirty-dot">Belum disimpan</span>
+            ) : status ? (
+              <span className="ad-status">{status}</span>
+            ) : (
+              <span className="ad-status-muted">
+                {activeSection ? activeSection.label : "Beranda"}
+              </span>
+            )}
+          </div>
+
+          <div className="ad-topbar-actions">
+            {page !== "overview" && (
+              <button
+                type="button"
+                className={`ad-ghost${showPreview ? " is-active" : ""}`}
+                onClick={() => setShowPreview((v) => !v)}
+              >
+                {showPreview ? <MdVisibilityOff /> : <MdVisibility />}
+                <span>{showPreview ? "Tutup pratinjau" : "Pratinjau"}</span>
+              </button>
+            )}
+            {dirty && (
+              <button type="button" className="ad-ghost" onClick={discard}>
+                Batal
+              </button>
+            )}
+            <button
+              type="button"
+              className="ad-primary"
+              onClick={save}
+              disabled={!dirty}
+            >
+              Simpan
+            </button>
+            <details className="ad-more-menu">
+              <summary aria-label="Opsi lainnya" title="Opsi lainnya">
+                <MdMoreHoriz />
+              </summary>
+              <div className="ad-more-panel">
+                <button
+                  type="button"
+                  onClick={() => window.location.reload()}
+                >
+                  Muat ulang halaman
+                </button>
+                <button type="button" className="ad-danger-item" onClick={reset}>
+                  Reset ke konten bawaan
+                </button>
+              </div>
+            </details>
+          </div>
         </div>
 
         {demoMode ? (
           <p className="ad-note">
-            Mode demo tanpa server: perubahan hanya tersimpan di browser ini dan
-            situs publik tidak berubah. Isi <code>VITE_SUPABASE_URL</code> dan{" "}
-            <code>VITE_SUPABASE_ANON_KEY</code> untuk login sungguhan dan konten
-            yang tampil ke semua pengunjung.
+            Mode demo tanpa server: perubahan hanya tersimpan di browser ini.
           </p>
         ) : null}
         {error ? <p className="ad-error">{error}</p> : null}
@@ -339,24 +438,33 @@ const AdminApp = () => {
         {page === "overview" ? (
           <Overview content={content} onOpen={setPage} />
         ) : (
-          <div className="ad-page ad-split">
+          <div
+            className={
+              showPreview
+                ? "ad-page ad-editor-split"
+                : "ad-page ad-page-narrow"
+            }
+          >
             <div>
               <header className="ad-page-head">
-                <h1>{activeSection?.label.toUpperCase()}</h1>
+                <h1>{activeSection?.label}</h1>
                 <p>
                   {activeSection?.type === "list"
-                    ? "Tambah, ubah, hapus, dan urutkan item."
-                    : "Ubah isi kolom lalu tekan Simpan."}
+                    ? "Klik salah satu baris untuk mengedit, atau tekan + Tambah."
+                    : "Ubah kolom yang diperlukan lalu tekan Simpan (Ctrl+S)."}
                 </p>
               </header>
 
               <section className="ad-card">
                 {activeSection?.type === "group"
                   ? activeSection.fields.map((field) => {
-                      const groupVal = (sectionValue ?? {}) as Record<string, unknown>;
+                      const groupVal = (sectionValue ?? {}) as Record<
+                        string,
+                        unknown
+                      >;
                       return (
                         <FieldEditor
-                          key={field.key}
+                          key={`${activeSection.key}.${field.key}`}
                           field={field}
                           value={groupVal[field.key]}
                           onChange={(next) =>
@@ -373,6 +481,7 @@ const AdminApp = () => {
                     })
                   : activeSection && (
                       <FieldEditor
+                        key={activeSection.key}
                         field={{ ...activeSection, type: "list" } as Field}
                         value={sectionValue}
                         onChange={(next) =>
@@ -386,12 +495,14 @@ const AdminApp = () => {
               </section>
             </div>
 
-            <Preview
-              key={previewKey}
-              page={page}
-              content={content}
-              onRefresh={() => setPreviewKey((value) => value + 1)}
-            />
+            {showPreview && (
+              <Preview
+                key={previewKey}
+                page={page}
+                content={content}
+                onRefresh={() => setPreviewKey((value) => value + 1)}
+              />
+            )}
           </div>
         )}
       </main>

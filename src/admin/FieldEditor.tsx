@@ -25,6 +25,136 @@ const blankItem = (field: Field): Record<string, unknown> =>
 const Note = ({ note }: { note?: string }) =>
   note ? <em className="ad-field-note">{note}</em> : null;
 
+const ListField = ({ field, value, onChange }: Props) => {
+  const items = (value ?? []) as Record<string, unknown>[];
+  const [openIndex, setOpenIndex] = useState<number | null>(
+    items.length <= 2 ? 0 : null
+  );
+
+  const titleKey = field.fields?.[0]?.key ?? "";
+  const subKey = field.fields?.[1]?.key ?? "";
+  const imageField = field.fields?.find((child) => child.type === "image");
+
+  const update = (index: number, next: Record<string, unknown>) =>
+    onChange(items.map((item, i) => (i === index ? next : item)));
+
+  const move = (from: number, to: number) => {
+    if (to < 0 || to >= items.length) return;
+    const next = [...items];
+    [next[from], next[to]] = [next[to], next[from]];
+    onChange(next);
+    if (openIndex === from) setOpenIndex(to);
+    else if (openIndex === to) setOpenIndex(from);
+  };
+
+  const remove = (index: number) => {
+    onChange(items.filter((_, i) => i !== index));
+    if (openIndex === index) setOpenIndex(null);
+    else if (openIndex !== null && openIndex > index) setOpenIndex(openIndex - 1);
+  };
+
+  const add = () => {
+    onChange([...items, blankItem(field)]);
+    setOpenIndex(items.length);
+  };
+
+  return (
+    <div className="ad-list-editor">
+      <div className="ad-list-toolbar">
+        <span className="ad-list-summary">
+          {field.label} · <strong>{items.length}</strong> item
+        </span>
+        <button type="button" className="ad-add-btn" onClick={add}>
+          + Tambah
+        </button>
+      </div>
+
+      {items.length === 0 ? (
+        <p className="ad-empty">Belum ada item. Klik "+ Tambah" untuk mulai.</p>
+      ) : null}
+
+      {items.map((item, index) => {
+        const isOpen = openIndex === index;
+        const title = String(item[titleKey] ?? "").trim() || `Item ${index + 1}`;
+        const subtitle =
+          subKey && subKey !== imageField?.key
+            ? String(item[subKey] ?? "").trim()
+            : "";
+        const thumb = imageField ? String(item[imageField.key] ?? "").trim() : "";
+
+        return (
+          <div className={`ad-item${isOpen ? " is-open" : ""}`} key={index}>
+            <div className="ad-item-bar">
+              <button
+                type="button"
+                className="ad-item-toggle"
+                onClick={() => setOpenIndex(isOpen ? null : index)}
+                aria-expanded={isOpen}
+              >
+                <span className="ad-item-num">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                {thumb ? <img className="ad-item-thumb" src={thumb} alt="" /> : null}
+                <span className="ad-item-titles">
+                  <strong>{title}</strong>
+                  {subtitle ? <small>{subtitle}</small> : null}
+                </span>
+                <span className="ad-item-caret">{isOpen ? "Tutup" : "Edit"}</span>
+              </button>
+              <div className="ad-item-actions">
+                <button
+                  type="button"
+                  className="ad-icon-btn"
+                  onClick={() => move(index, index - 1)}
+                  disabled={index === 0}
+                  title="Pindah ke atas"
+                  aria-label="Pindah ke atas"
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  className="ad-icon-btn"
+                  onClick={() => move(index, index + 1)}
+                  disabled={index === items.length - 1}
+                  title="Pindah ke bawah"
+                  aria-label="Pindah ke bawah"
+                >
+                  ↓
+                </button>
+              </div>
+            </div>
+
+            {isOpen && (
+              <div className="ad-item-body">
+                {field.fields?.map((child) => (
+                  <FieldEditor
+                    key={child.key}
+                    field={child}
+                    value={item[child.key]}
+                    onChange={(next) =>
+                      update(index, { ...item, [child.key]: next })
+                    }
+                  />
+                ))}
+                <div className="ad-item-footer">
+                  <button
+                    type="button"
+                    className="ad-danger-quiet"
+                    onClick={() => remove(index)}
+                  >
+                    Hapus item ini
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 // Every branch spreads the previous value, so keys missing from the schema
 // survive a round trip instead of being dropped on save.
 export const FieldEditor = ({ field, value, onChange }: Props) => {
@@ -46,57 +176,7 @@ export const FieldEditor = ({ field, value, onChange }: Props) => {
   }
 
   if (field.type === "list") {
-    const items = (value ?? []) as Record<string, unknown>[];
-    const update = (index: number, next: Record<string, unknown>) =>
-      onChange(items.map((item, i) => (i === index ? next : item)));
-    const move = (from: number, to: number) => {
-      if (to < 0 || to >= items.length) return;
-      const next = [...items];
-      [next[from], next[to]] = [next[to], next[from]];
-      onChange(next);
-    };
-    const add = () => onChange([...items, blankItem(field)]);
-
-    return (
-      <fieldset className="ad-fieldset">
-        <legend>
-          {field.label} <span className="ad-count">{items.length}</span>
-        </legend>
-        <button type="button" className="ad-add" onClick={add}>
-          + Tambah
-        </button>
-        {items.map((item, index) => (
-          <div className="ad-item" key={index}>
-            <div className="ad-item-head">
-              <strong>{String(item[field.fields?.[0]?.key ?? ""] ?? index + 1)}</strong>
-              <span>
-                <button type="button" onClick={() => move(index, index - 1)}>
-                  ↑
-                </button>
-                <button type="button" onClick={() => move(index, index + 1)}>
-                  ↓
-                </button>
-                <button
-                  type="button"
-                  className="ad-danger"
-                  onClick={() => onChange(items.filter((_, i) => i !== index))}
-                >
-                  Hapus
-                </button>
-              </span>
-            </div>
-            {field.fields?.map((child) => (
-              <FieldEditor
-                key={child.key}
-                field={child}
-                value={item[child.key]}
-                onChange={(next) => update(index, { ...item, [child.key]: next })}
-              />
-            ))}
-          </div>
-        ))}
-      </fieldset>
-    );
+    return <ListField field={field} value={value} onChange={onChange} />;
   }
 
   if (field.type === "imageList") {
@@ -110,45 +190,68 @@ export const FieldEditor = ({ field, value, onChange }: Props) => {
       onChange(next);
     };
     return (
-      <fieldset className="ad-fieldset">
-        <legend>
-          {field.label} <span className="ad-count">{list.length}</span>
-        </legend>
-        <button
-          type="button"
-          className="ad-add"
-          onClick={() => onChange([...list, ""])}
-        >
-          + Tambah
-        </button>
+      <div className="ad-list-editor">
+        <div className="ad-list-toolbar">
+          <span className="ad-list-summary">
+            {field.label} · <strong>{list.length}</strong> gambar
+          </span>
+          <button
+            type="button"
+            className="ad-add-btn"
+            onClick={() => onChange([...list, ""])}
+          >
+            + Tambah
+          </button>
+        </div>
         {list.map((entry, index) => (
-          <div className="ad-item" key={index}>
-            <div className="ad-item-head">
-              <strong>Gambar {index + 1}</strong>
-              <span>
-                <button type="button" onClick={() => move(index, index - 1)}>
+          <div className="ad-item is-open" key={index}>
+            <div className="ad-item-bar">
+              <div className="ad-item-toggle ad-item-static">
+                <span className="ad-item-num">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="ad-item-titles">
+                  <strong>Gambar {index + 1}</strong>
+                </span>
+              </div>
+              <div className="ad-item-actions">
+                <button
+                  type="button"
+                  className="ad-icon-btn"
+                  onClick={() => move(index, index - 1)}
+                  disabled={index === 0}
+                  aria-label="Pindah ke atas"
+                >
                   ↑
                 </button>
-                <button type="button" onClick={() => move(index, index + 1)}>
+                <button
+                  type="button"
+                  className="ad-icon-btn"
+                  onClick={() => move(index, index + 1)}
+                  disabled={index === list.length - 1}
+                  aria-label="Pindah ke bawah"
+                >
                   ↓
                 </button>
                 <button
                   type="button"
-                  className="ad-danger"
+                  className="ad-danger-quiet"
                   onClick={() => onChange(list.filter((_, i) => i !== index))}
                 >
                   Hapus
                 </button>
-              </span>
+              </div>
             </div>
-            <ImageField
-              field={{ key: "", label: "", type: "image" }}
-              value={entry}
-              onChange={(next) => put(index, String(next))}
-            />
+            <div className="ad-item-body">
+              <ImageField
+                field={{ key: "", label: "", type: "image" }}
+                value={entry}
+                onChange={(next) => put(index, String(next))}
+              />
+            </div>
           </div>
         ))}
-      </fieldset>
+      </div>
     );
   }
 
@@ -157,13 +260,6 @@ export const FieldEditor = ({ field, value, onChange }: Props) => {
     return (
       <fieldset className="ad-fieldset">
         <legend>{field.label}</legend>
-        <button
-          type="button"
-          className="ad-add"
-          onClick={() => onChange([...list, ""])}
-        >
-          + Tambah
-        </button>
         {list.map((entry, index) => (
           <div className="ad-row" key={index}>
             <input
@@ -174,13 +270,20 @@ export const FieldEditor = ({ field, value, onChange }: Props) => {
             />
             <button
               type="button"
-              className="ad-danger"
+              className="ad-danger-quiet"
               onClick={() => onChange(list.filter((_, i) => i !== index))}
             >
               Hapus
             </button>
           </div>
         ))}
+        <button
+          type="button"
+          className="ad-add-inline"
+          onClick={() => onChange([...list, ""])}
+        >
+          + Tambah baris
+        </button>
       </fieldset>
     );
   }
@@ -220,7 +323,10 @@ export const FieldEditor = ({ field, value, onChange }: Props) => {
       <label className="ad-field">
         <span>{field.label}</span>
         <Note note={field.note} />
-        <select value={String(value ?? "")} onChange={(e) => onChange(e.target.value)}>
+        <select
+          value={String(value ?? "")}
+          onChange={(e) => onChange(e.target.value)}
+        >
           {field.options?.map((option) => (
             <option key={option} value={option}>
               {option}
@@ -272,7 +378,7 @@ const ImageField = ({ field, value, onChange }: Props) => {
         <input
           value={String(value ?? "")}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="/images/namafile.jpg atau https://…"
+          placeholder="/images/namafile.webp atau https://…"
         />
         <label className="ad-upload">
           Upload
@@ -288,7 +394,11 @@ const ImageField = ({ field, value, onChange }: Props) => {
           />
         </label>
         {value ? (
-          <button type="button" className="ad-danger" onClick={() => onChange("")}>
+          <button
+            type="button"
+            className="ad-danger-quiet"
+            onClick={() => onChange("")}
+          >
             Hapus
           </button>
         ) : null}
