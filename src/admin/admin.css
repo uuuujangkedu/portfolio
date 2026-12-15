@@ -1187,6 +1187,36 @@ button:disabled {
   background: rgba(94, 234, 212, 0.14);
 }
 
+.ad-upload.is-busy {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.ad-file-open {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 11px;
+  border: 1px solid var(--ad-line-strong);
+  border-radius: 8px;
+  color: var(--ad-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  flex: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.ad-file-open:hover {
+  color: var(--ad-ink);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.ad-field-ok {
+  color: var(--ad-accent);
+  font-size: 12px;
+}
+
 /* Framing editor */
 .ad-crop canvas {
   display: block;

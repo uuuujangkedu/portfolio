@@ -6,6 +6,7 @@ export type FieldType =
   | "boolean"
   | "select"
   | "image"
+  | "file"
   | "imageList"
   | "strings";
 
@@ -18,6 +19,10 @@ export type Field = {
   note?: string;
   /** Caps a text input (e.g. 3 for initials). */
   maxLength?: number;
+  /** File accept attribute for file uploads (e.g. "application/pdf,.pdf"). */
+  accept?: string;
+  /** Sibling field key to stamp with today's date when a file is uploaded. */
+  autoDateKey?: string;
   fields?: Field[];
 };
 
@@ -232,12 +237,19 @@ export const sections: Section[] = [
           { key: "url", label: "URL", type: "text" },
         ],
       },
-      { key: "resume", label: "Path file resume", type: "text" },
+      {
+        key: "resume",
+        label: "File CV / Resume (PDF)",
+        type: "file",
+        accept: "application/pdf,.pdf",
+        autoDateKey: "resumeUpdated",
+        note: "Upload PDF baru di sini — tanggal update CV di bawah otomatis ikut berubah ke hari ini.",
+      },
       {
         key: "resumeUpdated",
         label: "Tanggal update CV / Resume",
         type: "text",
-        note: "Contoh: 16 Nov 2026.",
+        note: "Terisi otomatis saat upload PDF baru (bisa tetap diubah manual).",
       },
       { key: "showResume", label: "Tampilkan tombol resume", type: "boolean" },
     ],

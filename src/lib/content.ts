@@ -28,7 +28,7 @@ const OVERRIDE_KEY = "portfolio:content";
 const ROW_ID = "main";
 let remoteUpdatedAt: string | null = null;
 
-function formatDateLabel(iso: string): string {
+export function formatDateLabel(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
   return new Intl.DateTimeFormat("en-GB", {

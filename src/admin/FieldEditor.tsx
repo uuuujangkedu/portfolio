@@ -1,11 +1,14 @@
 import { useState } from "react";
 import type { Field } from "../data/schema";
+import { formatDateLabel } from "../lib/content";
+import { uploadPdf } from "../lib/uploadFile";
 import ImageCropper from "./ImageCropper";
 
 type Props = {
   field: Field;
   value: unknown;
   onChange: (value: unknown) => void;
+  onSiblingPatch?: (patch: Record<string, unknown>) => void;
 };
 
 const emptyValue = (field: Field): unknown => {
@@ -157,7 +160,7 @@ const ListField = ({ field, value, onChange }: Props) => {
 
 // Every branch spreads the previous value, so keys missing from the schema
 // survive a round trip instead of being dropped on save.
-export const FieldEditor = ({ field, value, onChange }: Props) => {
+export const FieldEditor = ({ field, value, onChange, onSiblingPatch }: Props) => {
   if (field.type === "group") {
     const group = (value ?? {}) as Record<string, unknown>;
     return (
@@ -169,6 +172,7 @@ export const FieldEditor = ({ field, value, onChange }: Props) => {
             field={child}
             value={group[child.key]}
             onChange={(next) => onChange({ ...group, [child.key]: next })}
+            onSiblingPatch={(patch) => onChange({ ...group, ...patch })}
           />
         ))}
       </fieldset>
@@ -341,6 +345,17 @@ export const FieldEditor = ({ field, value, onChange }: Props) => {
     return <ImageField field={field} value={value} onChange={onChange} />;
   }
 
+  if (field.type === "file") {
+    return (
+      <FileField
+        field={field}
+        value={value}
+        onChange={onChange}
+        onSiblingPatch={onSiblingPatch}
+      />
+    );
+  }
+
   return (
     <label className="ad-field">
       <span>{field.label}</span>
@@ -404,6 +419,78 @@ const ImageField = ({ field, value, onChange }: Props) => {
         ) : null}
       </div>
       {value ? <img className="ad-preview" src={String(value)} alt="" /> : null}
+    </div>
+  );
+};
+
+const FileField = ({ field, value, onChange, onSiblingPatch }: Props) => {
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState("");
+  const [uploadedInfo, setUploadedInfo] = useState("");
+
+  const handleFile = async (file: File) => {
+    setUploading(true);
+    setError("");
+    setUploadedInfo("");
+    try {
+      const url = await uploadPdf(file);
+      const todayLabel = formatDateLabel(new Date().toISOString());
+      if (field.autoDateKey && onSiblingPatch) {
+        onSiblingPatch({
+          [field.key]: url,
+          [field.autoDateKey]: todayLabel,
+        });
+        setUploadedInfo(
+          `Terunggah · tanggal update otomatis diatur ke ${todayLabel} (klik Simpan untuk mempublikasikan).`
+        );
+      } else {
+        onChange(url);
+        setUploadedInfo("PDF terunggah (klik Simpan untuk mempublikasikan).");
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  return (
+    <div className="ad-field">
+      {field.label ? <span>{field.label}</span> : null}
+      <Note note={field.note} />
+      <div className="ad-row">
+        <input
+          value={String(value ?? "")}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="/CV.pdf atau https://…"
+        />
+        <label className={`ad-upload${uploading ? " is-busy" : ""}`}>
+          {uploading ? "Mengunggah…" : "Upload PDF"}
+          <input
+            type="file"
+            accept={field.accept || "application/pdf,.pdf"}
+            hidden
+            disabled={uploading}
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              e.target.value = "";
+              if (file) handleFile(file);
+            }}
+          />
+        </label>
+        {value ? (
+          <a
+            className="ad-file-open"
+            href={String(value)}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Buka ↗
+          </a>
+        ) : null}
+      </div>
+      {uploadedInfo ? <span className="ad-field-ok">{uploadedInfo}</span> : null}
+      {error ? <span className="ad-field-error">{error}</span> : null}
     </div>
   );
 };

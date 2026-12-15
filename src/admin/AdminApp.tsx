@@ -476,6 +476,15 @@ const AdminApp = () => {
                               },
                             } as Content)
                           }
+                          onSiblingPatch={(patch) =>
+                            setContent({
+                              ...content,
+                              [activeSection.key]: {
+                                ...groupVal,
+                                ...patch,
+                              },
+                            } as Content)
+                          }
                         />
                       );
                     })
