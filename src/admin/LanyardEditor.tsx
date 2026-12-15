@@ -1,12 +1,118 @@
 import { useState } from "react";
+import { MdCloudUpload, MdDeleteOutline } from "react-icons/md";
 import type { Content } from "../lib/content";
 import { FieldEditor } from "./FieldEditor";
+import ImageCropper from "./ImageCropper";
 
 type Landing = Content["landing"];
 
 type Props = {
   landing: Landing;
   onChange: (next: Landing) => void;
+};
+
+type PhotoSlotProps = {
+  title: string;
+  subtitle: string;
+  value: string;
+  onChange: (url: string) => void;
+};
+
+const LanyardPhotoSlot = ({
+  title,
+  subtitle,
+  value,
+  onChange,
+}: PhotoSlotProps) => {
+  const [draft, setDraft] = useState<File | null>(null);
+  const [dragging, setDragging] = useState(false);
+
+  const pickFile = (file?: File | null) => {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) return;
+    setDraft(file);
+  };
+
+  if (draft) {
+    return (
+      <div className="ad-lanyard-slot">
+        <div className="ad-lanyard-slot-head">
+          <strong>{title}</strong>
+        </div>
+        <ImageCropper
+          file={draft}
+          onCancel={() => setDraft(null)}
+          onDone={(url) => {
+            setDraft(null);
+            onChange(url);
+          }}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="ad-lanyard-slot">
+      <div className="ad-lanyard-slot-head">
+        <div>
+          <strong>{title}</strong>
+          <small>{subtitle}</small>
+        </div>
+        {value ? (
+          <button
+            type="button"
+            className="ad-danger-quiet"
+            onClick={() => onChange("")}
+            title="Hapus foto dan gunakan foto acak"
+          >
+            <MdDeleteOutline />
+            <span>Hapus</span>
+          </button>
+        ) : null}
+      </div>
+
+      <label
+        className={`ad-dropzone${dragging ? " is-dragging" : ""}`}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragging(false);
+          pickFile(e.dataTransfer.files?.[0]);
+        }}
+      >
+        <input
+          type="file"
+          accept="image/*"
+          hidden
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            e.target.value = "";
+            pickFile(file);
+          }}
+        />
+        <MdCloudUpload className="ad-dropzone-icon" />
+        <div className="ad-dropzone-copy">
+          <strong>
+            {value ? "Klik untuk ganti foto" : "Klik untuk pilih foto"}
+          </strong>
+          <span>atau tarik file gambar ke sini (JPG, PNG, WebP)</span>
+        </div>
+      </label>
+
+      <details className="ad-url-fallback">
+        <summary>Atau tempel URL gambar</summary>
+        <input
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="https://… atau /images/foto.webp"
+        />
+      </details>
+    </div>
+  );
 };
 
 const LanyardEditor = ({ landing, onChange }: Props) => {
@@ -21,8 +127,14 @@ const LanyardEditor = ({ landing, onChange }: Props) => {
   }`;
 
   const update = (patch: Partial<Landing>) => {
-    if ("photo" in patch) setFrontBroken(false);
-    if ("backPhoto" in patch) setBackBroken(false);
+    if ("photo" in patch) {
+      setFrontBroken(false);
+      setFlipped(false);
+    }
+    if ("backPhoto" in patch) {
+      setBackBroken(false);
+      setFlipped(true);
+    }
     onChange({ ...landing, ...patch });
   };
 
@@ -30,7 +142,7 @@ const LanyardEditor = ({ landing, onChange }: Props) => {
     <div className="ad-lanyard-layout">
       <div className="ad-lanyard-stage">
         <div className="ad-lanyard-stage-head">
-          <span>Pratinjau kartu ({flipped ? "Belakang" : "Depan"})</span>
+          <span>Pratinjau ({flipped ? "Belakang" : "Depan"})</span>
           <button
             type="button"
             className="ad-ghost"
@@ -79,32 +191,23 @@ const LanyardEditor = ({ landing, onChange }: Props) => {
         </button>
 
         <p className="ad-lanyard-hint">
-          Rasio kartu potret 3:4. Klik kartu atau tombol di atas untuk cek sisi
-          depan &amp; belakang.
+          Rasio potret 3:4. Klik kartu untuk melihat sisi depan &amp; belakang.
         </p>
       </div>
 
       <div className="ad-lanyard-fields">
-        <FieldEditor
-          field={{
-            key: "photo",
-            label: "Foto lanyard depan",
-            type: "image",
-            note: "Upload & crop langsung, atau tempel URL gambar. Kosongkan untuk foto acak.",
-          }}
-          value={landing.photo}
-          onChange={(next) => update({ photo: String(next ?? "") })}
+        <LanyardPhotoSlot
+          title="Foto sisi depan"
+          subtitle="Tampil pertama di hero halaman depan"
+          value={landing.photo ?? ""}
+          onChange={(url) => update({ photo: url })}
         />
 
-        <FieldEditor
-          field={{
-            key: "backPhoto",
-            label: "Foto lanyard belakang",
-            type: "image",
-            note: "Tampil saat pengunjung mengklik kartu lanyard untuk membaliknya.",
-          }}
-          value={landing.backPhoto}
-          onChange={(next) => update({ backPhoto: String(next ?? "") })}
+        <LanyardPhotoSlot
+          title="Foto sisi belakang"
+          subtitle="Tampil saat pengunjung mengklik kartu untuk membaliknya"
+          value={landing.backPhoto ?? ""}
+          onChange={(url) => update({ backPhoto: url })}
         />
 
         <FieldEditor
@@ -112,7 +215,7 @@ const LanyardEditor = ({ landing, onChange }: Props) => {
             key: "cardFrontTag",
             label: "Label singkat di kartu depan",
             type: "text",
-            note: "Tampil di pojok bawah kartu depan (khusus tampilan desktop).",
+            note: "Tampil di pojok bawah kartu depan (khusus desktop).",
           }}
           value={landing.cardFrontTag}
           onChange={(next) => update({ cardFrontTag: String(next ?? "") })}
