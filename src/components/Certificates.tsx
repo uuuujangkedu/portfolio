@@ -63,7 +63,7 @@ const Certificates = () => {
             <MdArrowBack />
           </button>
           <span className="certs-stack-indicator">
-            0{activeIndex + 1} / 0{certificates.length}
+            {String(activeIndex + 1).padStart(2, "0")} / {String(certificates.length).padStart(2, "0")}
           </span>
           <button
             className="carousel-arrow certs-stack-btn"
