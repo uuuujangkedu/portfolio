@@ -1,5 +1,5 @@
 .section-container {
-  width: 1300px;
+  width: min(1300px, calc(100% - 120px));
 }
 .title,
 .para {
@@ -9,20 +9,18 @@
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
 }
-@media only screen and (max-width: 1600px) {
-  .section-container {
-    width: 1200px;
-    max-width: calc(100% - 160px);
-  }
-}
 @media only screen and (max-width: 1400px) {
   .section-container {
-    width: 900px;
+    width: min(1080px, calc(100% - 96px));
   }
 }
-@media only screen and (max-width: 900px) {
+@media only screen and (max-width: 1024px) {
   .section-container {
-    width: 500px;
-    max-width: var(--cWidth);
+    width: min(860px, var(--cWidth));
+  }
+}
+@media only screen and (max-width: 640px) {
+  .section-container {
+    width: var(--cWidth);
   }
 }

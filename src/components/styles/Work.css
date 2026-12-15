@@ -215,8 +215,18 @@
   color: inherit;
 }
 
-.work-image a:hover .work-link {
+.work-image a:hover .work-link,
+.work-image a:focus-visible .work-link {
   opacity: 1;
+}
+
+@media (hover: none) {
+  .work-link {
+    opacity: 1;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
 }
 
 .work-image video {
@@ -273,13 +283,18 @@
 }
 
 @media only screen and (max-width: 1025px) {
+  .carousel-wrapper {
+    padding-bottom: 12px;
+  }
+
   .carousel-content {
     flex-direction: column;
-    gap: 30px;
+    gap: 24px;
   }
 
   .carousel-info {
     width: 100%;
+    gap: 18px;
   }
 
   .carousel-image-wrapper {
@@ -287,32 +302,43 @@
   }
 
   .carousel-arrow {
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
+    top: auto;
+    bottom: 0;
+    transform: none;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
   }
 
   .carousel-arrow-left {
-    left: 10px;
+    left: 0;
   }
 
   .carousel-arrow-right {
-    right: 10px;
+    right: 0;
+  }
+
+  .carousel-dots {
+    margin-top: 24px;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 56px;
   }
 }
 
 @media only screen and (max-width: 900px) {
   .work-section {
-    padding: 50px 0;
+    padding: 56px 0;
   }
 
   .work-section h2 {
-    font-size: 40px;
-    margin-bottom: 30px;
+    font-size: clamp(34px, 9vw, 46px);
+    margin-bottom: 28px;
   }
 
   .carousel-number h3 {
-    font-size: 35px;
+    font-size: 32px;
+    font-variant-numeric: tabular-nums;
   }
 
   .carousel-details h4 {
@@ -324,10 +350,10 @@
   }
 
   .carousel-slide {
-    padding: 30px 0;
+    padding: 28px 0;
   }
 
   .work-image img {
-    max-height: 250px;
+    max-height: 280px;
   }
 }

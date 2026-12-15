@@ -1541,3 +1541,36 @@ button:disabled {
     display: none;
   }
 }
+
+@media (max-width: 640px) {
+  .ad-topbar {
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+
+  .ad-card {
+    padding: 16px 14px;
+  }
+
+  .ad-row {
+    flex-wrap: wrap;
+  }
+
+  .ad-row input {
+    flex: 1 1 100%;
+  }
+
+  .ad-item-bar {
+    flex-wrap: wrap;
+  }
+
+  .ad-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ad-ai-out-btns {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}

@@ -16,33 +16,38 @@
 
 .contact-top-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  gap: 14px;
+  margin-bottom: 24px;
 }
 
 button.back-to-top {
   background: none;
   border: 1px solid var(--accentColor, #222);
   color: inherit;
+  min-height: 44px;
   padding: 10px 20px;
-  font-size: 16px;
+  font-size: 15px;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 8px;
   border-radius: 30px;
-  transition: all 0.3s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 button.back-to-top:hover {
-  background: var(--accentColor, #222);
-  color: #fff;
+  background: var(--accentColor, #5eead4);
+  color: #04231f;
 }
 
 .contact-flex {
   display: flex;
   justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
 }
 
 .contact-flex h4 {
@@ -63,7 +68,12 @@ button.back-to-top:hover {
 
 a.contact-social {
   font-size: 25px;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 6px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .contact-box h2 {

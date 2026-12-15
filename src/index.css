@@ -22,6 +22,8 @@
   --backgroundColor: #0a0e17;
   --vh: 100vh;
   --vh: 100svh;
+  --dvh: 100vh;
+  --dvh: 100dvh;
 }
 
 h1,
@@ -131,8 +133,18 @@ body {
 }
 
 @media screen and (max-width: 900px) {
+  .techstack {
+    height: 70svh;
+    min-height: 440px;
+    margin-top: 24px;
+    margin-bottom: 0;
+  }
+
   .techstack h2 {
-    font-size: 40px;
+    font-size: clamp(28px, 8.5vw, 44px);
+    top: 48px;
+    padding: 0 16px;
+    box-sizing: border-box;
   }
 }
 
@@ -141,7 +153,7 @@ body {
    it across the whole row. */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: 20px;
   width: 100%;
 }

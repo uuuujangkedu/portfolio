@@ -174,14 +174,22 @@
 
 @media only screen and (max-width: 600px) {
   .certs-section h2 {
-    font-size: 40px;
-    line-height: 42px;
-    margin-bottom: 40px;
+    font-size: clamp(32px, 9vw, 42px);
+    line-height: 1.1;
+    margin-bottom: 36px;
   }
   .certs-deck {
-    height: 340px;
+    height: 390px;
   }
   .certs-stack-img-wrap {
-    height: 180px;
+    height: 175px;
+  }
+  .certs-stack-body {
+    padding: 14px 16px;
+    gap: 5px;
+  }
+  .certs-stack-body h4 {
+    font-size: 15.5px;
+    line-height: 1.3;
   }
 }
