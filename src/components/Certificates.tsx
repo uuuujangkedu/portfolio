@@ -43,7 +43,7 @@ const Certificates = () => {
               >
                 {cert.image && (
                   <div className="certs-stack-img-wrap">
-                    <img src={cert.image} alt={cert.title} loading="lazy" />
+                    <img src={cert.image} alt={cert.title} loading="lazy" decoding="async" />
                   </div>
                 )}
                 <div className="certs-stack-body">
@@ -81,7 +81,7 @@ const Certificates = () => {
       </div>
 
       <div className="section-more-wrap">
-        <a className="section-more" href="/certificates.html" target="_blank" rel="noreferrer">
+        <a className="section-more" href="/certificates" target="_blank" rel="noopener noreferrer">
           View all certificates ↗
         </a>
       </div>

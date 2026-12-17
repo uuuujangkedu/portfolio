@@ -20,6 +20,31 @@ export default defineConfig({
         certificates: "certificates.html",
         projects: "projects.html",
       },
+      output: {
+        manualChunks(id) {
+          const normalized = id.replace(/\\/g, "/");
+          if (!normalized.includes("/node_modules/")) return;
+          if (
+            normalized.includes("/node_modules/react/") ||
+            normalized.includes("/node_modules/react-dom/") ||
+            normalized.includes("/node_modules/scheduler/")
+          ) {
+            return "vendor-react";
+          }
+          if (
+            normalized.includes("/node_modules/three/") ||
+            normalized.includes("/node_modules/three-stdlib/")
+          ) {
+            return "vendor-three";
+          }
+          if (normalized.includes("/node_modules/gsap/")) {
+            return "vendor-gsap";
+          }
+          if (normalized.includes("/node_modules/@supabase/")) {
+            return "vendor-supabase";
+          }
+        },
+      },
     },
   },
 });

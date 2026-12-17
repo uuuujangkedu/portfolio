@@ -6,7 +6,7 @@ const CertCard = ({ cert }: { cert: Certificate }) => {
   const href = safeHref(cert.url);
   const body = (
     <>
-      {cert.image ? <img src={cert.image} alt="" loading="lazy" /> : null}
+      {cert.image ? <img src={cert.image} alt={cert.title} loading="lazy" decoding="async" /> : null}
       <div className="info-card-body">
         <span className="info-card-tag">{cert.year}</span>
         <h4>{cert.title}</h4>

@@ -20,6 +20,15 @@ const icons: Record<string, any> = {
   strava: FaStrava,
 };
 
+const iconLabels: Record<string, string> = {
+  github: "GitHub",
+  linkedin: "LinkedIn",
+  instagram: "Instagram",
+  youtube: "YouTube",
+  spotify: "Spotify",
+  strava: "Strava",
+};
+
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
 export let smoother: ScrollSmoother;
 
@@ -107,7 +116,7 @@ const Navbar = () => {
 
   return (
     <>
-      <div className="header">
+      <header className="header">
         <a href="/#" className="navbar-title" data-cursor="disable">
           {navbar.initials}
         </a>
@@ -115,28 +124,32 @@ const Navbar = () => {
           className="menu-toggle"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle menu"
+          aria-expanded={isOpen}
           data-cursor="disable"
         >
           {isOpen ? <HiX /> : <HiMenuAlt3 />}
         </button>
         <div className={isOpen ? "nav-overlay nav-open" : "nav-overlay"}>
           <div className="nav-menu-content">
-            <ul className="nav-menu-links">
-              {navbar.links.map((link) => (
-                <li key={link.href}>
-                  <a className="nav-link-item" data-href={link.href} href={link.href} onClick={() => setIsOpen(false)}>
-                    <HoverLinks text={link.label} />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <nav aria-label="Mobile navigation" style={{ width: "100%" }}>
+              <ul className="nav-menu-links">
+                {navbar.links.map((link) => (
+                  <li key={link.href}>
+                    <a className="nav-link-item" data-href={link.href} href={link.href} onClick={() => setIsOpen(false)}>
+                      <HoverLinks text={link.label} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
             <div className="nav-menu-footer">
               <div className="nav-social-icons">
                 {social.icons.map((item) => {
                   const Icon = icons[item.icon] ?? FaGithub;
+                  const label = iconLabels[item.icon] ?? item.icon;
                   return (
-                    <a key={item.url} href={safeHref(item.url)} target="_blank" rel="noopener noreferrer" aria-label={item.icon}>
+                    <a key={item.url} href={safeHref(item.url)} target="_blank" rel="noopener noreferrer" aria-label={label}>
                       <Icon />
                     </a>
                   );
@@ -159,16 +172,18 @@ const Navbar = () => {
             </div>
           </div>
         </div>
-        <ul className={isOpen ? "nav-open" : ""}>
-          {navbar.links.map((link) => (
-            <li key={link.href}>
-              <a data-href={link.href} href={link.href}>
-                <HoverLinks text={link.label} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+        <nav aria-label="Primary">
+          <ul className={isOpen ? "nav-open" : ""}>
+            {navbar.links.map((link) => (
+              <li key={link.href}>
+                <a data-href={link.href} href={link.href}>
+                  <HoverLinks text={link.label} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
 
       <div className="landing-circle1"></div>
       <div className="landing-circle2"></div>

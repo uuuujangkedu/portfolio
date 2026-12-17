@@ -40,16 +40,18 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <div className="container-main">
-            <Landing>{!isDesktopView && children}</Landing>
-            <About />
-            <WhatIDo />
-            <Career />
-            <Work />
-            <Certificates />
-            <Skills />
-            <Suspense fallback={<div>Loading....</div>}>
-              <TechStack />
-            </Suspense>
+            <main>
+              <Landing>{!isDesktopView && children}</Landing>
+              <About />
+              <WhatIDo />
+              <Career />
+              <Work />
+              <Certificates />
+              <Skills />
+              <Suspense fallback={<div>Loading....</div>}>
+                <TechStack />
+              </Suspense>
+            </main>
             <Contact />
           </div>
         </div>

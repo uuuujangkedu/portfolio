@@ -23,11 +23,25 @@ const WorkImage = ({ image, alt, link }: Props) => {
           <div className="work-link">
             <MdArrowOutward />
           </div>
-          <img src={image} alt={alt} loading="lazy" />
+          <img
+            src={image}
+            alt={alt || "Project preview"}
+            width={1024}
+            height={640}
+            loading="lazy"
+            decoding="async"
+          />
         </a>
       ) : (
         <div className="work-image-in">
-          <img src={image} alt={alt} loading="lazy" />
+          <img
+            src={image}
+            alt={alt || "Project preview"}
+            width={1024}
+            height={640}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       )}
     </div>

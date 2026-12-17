@@ -13,7 +13,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="contact-section section-container" id="contact">
+    <footer className="contact-section section-container" id="contact">
       <div className="contact-container">
         <div className="contact-top-row">
           <h3>{contact.heading}</h3>
@@ -84,7 +84,7 @@ const Contact = () => {
           </div>
         </div>
       </div>
-    </div>
+    </footer>
   );
 };
 

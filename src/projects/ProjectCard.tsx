@@ -8,7 +8,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
   const href = safeHref(project.link);
   const body = (
     <>
-      <img src={project.image} alt={project.title} loading="lazy" />
+      <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
       <div className="info-card-body">
         <span className="info-card-tag">{project.category}</span>
         <h4>{project.title}</h4>

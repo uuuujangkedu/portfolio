@@ -29,10 +29,12 @@ const CollectionPage = ({ documentTitle, heading, count, children }: Props) => {
         <span>{seo.title}</span>
       </header>
 
-      <h1>{heading}</h1>
-      <p className="collection-count">{count}</p>
+      <main>
+        <h1>{heading}</h1>
+        <p className="collection-count">{count}</p>
 
-      {children}
+        {children}
+      </main>
     </div>
   );
 };

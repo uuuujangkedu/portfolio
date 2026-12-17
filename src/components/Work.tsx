@@ -112,7 +112,7 @@ const Work = () => {
         </div>
 
         <div className="section-more-wrap">
-          <a className="section-more" href="/projects.html" target="_blank" rel="noreferrer">
+          <a className="section-more" href="/projects" target="_blank" rel="noopener noreferrer">
             View all projects ↗
           </a>
         </div>

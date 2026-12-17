@@ -23,6 +23,15 @@ const icons: Record<string, ComponentType> = {
   strava: FaStrava,
 };
 
+const iconLabels: Record<string, string> = {
+  github: "GitHub",
+  linkedin: "LinkedIn",
+  instagram: "Instagram",
+  youtube: "YouTube",
+  spotify: "Spotify",
+  strava: "Strava",
+};
+
 const SocialIcons = ({ isMobileInline = false }: { isMobileInline?: boolean }) => {
   const { social } = useContent();
   useEffect(() => {
@@ -78,9 +87,15 @@ const SocialIcons = ({ isMobileInline = false }: { isMobileInline?: boolean }) =
       <div className="social-icons" data-cursor="icons" id={isMobileInline ? "social-inline" : "social"}>
         {social.icons.map((item) => {
           const Icon = icons[item.icon] ?? FaGithub;
+          const label = iconLabels[item.icon] ?? item.icon;
           return (
             <span key={item.url}>
-              <a href={safeHref(item.url)} target="_blank" rel="noopener noreferrer">
+              <a
+                href={safeHref(item.url)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+              >
                 <Icon />
               </a>
             </span>

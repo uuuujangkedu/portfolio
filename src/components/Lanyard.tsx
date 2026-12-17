@@ -272,7 +272,10 @@ const Lanyard = () => {
                   ) : (
                     <img
                       src={src}
-                      alt=""
+                      alt={`${firstName} ${lastName}`}
+                      width={360}
+                      height={480}
+                      decoding="async"
                       draggable={false}
                       onError={() => setBroken(true)}
                     />
@@ -293,6 +296,10 @@ const Lanyard = () => {
                     <img
                       src={backSrc}
                       alt=""
+                      width={360}
+                      height={480}
+                      loading="lazy"
+                      decoding="async"
                       draggable={false}
                       onError={() => setBackBroken(true)}
                     />

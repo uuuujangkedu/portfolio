@@ -1,0 +1,4 @@
+Contact: https://www.linkedin.com/in/muhammad-riszki-fadhillah-7289b3285/
+Canonical: https://portfolio.rilah.site/.well-known/security.txt
+Preferred-Languages: id, en
+Expires: 2027-12-31T23:59:59.000Z
