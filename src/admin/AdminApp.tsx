@@ -239,11 +239,16 @@ const AdminApp = () => {
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       setError(
-        /permission denied/i.test(message)
-          ? `${message} — sesi Supabase tidak valid atau izin tabel belum diberikan. Keluar lalu masuk lagi, dan jalankan supabase/schema.sql di SQL editor Supabase.`
-          : message
+        /row-level security|violates|permission denied|42501/i.test(message)
+          ? `${message} — Supabase menolak penulisan. Pastikan policy "owner write" di tabel site_content memakai UID akun yang sedang login (cek: select id, email from auth.users;), lalu keluar dan masuk lagi.`
+          : /jwt|expired|not authenticated|401/i.test(message)
+            ? `${message} — sesi login kedaluwarsa. Klik Keluar lalu masuk lagi.`
+            : /failed to fetch|network/i.test(message)
+              ? `${message} — koneksi ke Supabase gagal. Cek internet lalu coba lagi.`
+              : message
       );
       setStatus("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, [content]);
 
