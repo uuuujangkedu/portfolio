@@ -139,6 +139,9 @@ const ListField = ({ field, value, onChange }: Props) => {
                     onChange={(next) =>
                       update(index, { ...item, [child.key]: next })
                     }
+                    onSiblingPatch={(patch) =>
+                      update(index, { ...item, ...patch })
+                    }
                   />
                 ))}
                 <div className="ad-item-footer">
@@ -343,7 +346,14 @@ export const FieldEditor = ({ field, value, onChange, onSiblingPatch }: Props) =
   }
 
   if (field.type === "image") {
-    return <ImageField field={field} value={value} onChange={onChange} />;
+    return (
+      <ImageField
+        field={field}
+        value={value}
+        onChange={onChange}
+        onSiblingPatch={onSiblingPatch}
+      />
+    );
   }
 
   if (field.type === "file") {
@@ -370,7 +380,7 @@ export const FieldEditor = ({ field, value, onChange, onSiblingPatch }: Props) =
   );
 };
 
-const ImageField = ({ field, value, onChange }: Props) => {
+const ImageField = ({ field, value, onChange, onSiblingPatch }: Props) => {
   const [draft, setDraft] = useState<File | null>(null);
 
   if (draft) {
@@ -380,7 +390,14 @@ const ImageField = ({ field, value, onChange }: Props) => {
         onCancel={() => setDraft(null)}
         onDone={(url) => {
           setDraft(null);
-          onChange(url);
+          if (field.autoDateKey && onSiblingPatch) {
+            onSiblingPatch({
+              [field.key]: url,
+              [field.autoDateKey]: formatDateLabel(new Date().toISOString()),
+            });
+          } else {
+            onChange(url);
+          }
         }}
       />
     );

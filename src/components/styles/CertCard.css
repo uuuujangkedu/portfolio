@@ -36,6 +36,14 @@ a.info-card:focus-visible {
   padding: 12px 14px 15px;
 }
 
+.info-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .info-card-tag {
   align-self: flex-start;
   padding: 2px 8px;
@@ -45,6 +53,12 @@ a.info-card:focus-visible {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 1px;
+}
+
+.info-card-date {
+  font-size: 11px;
+  color: rgba(234, 229, 236, 0.6);
+  letter-spacing: 0.2px;
 }
 
 .info-card-body h4 {

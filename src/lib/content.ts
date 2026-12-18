@@ -8,6 +8,7 @@ export type Certificate = {
   year: string;
   image: string;
   url: string;
+  uploadedAt?: string;
 };
 
 export type Skill = {
@@ -36,6 +37,21 @@ export function formatDateLabel(iso: string): string {
     month: "short",
     year: "numeric",
   }).format(date);
+}
+
+export function getCertificateUploadedLabel(cert: Certificate): string {
+  const custom = cert.uploadedAt?.trim();
+  if (custom) return formatDateLabel(custom);
+
+  // Supabase Storage uploads are prefixed with Date.now() (13-digit ms).
+  const match = cert.image?.match(/(?:^|\/)(\d{13})-/);
+  if (match) {
+    const ms = Number(match[1]);
+    if (Number.isFinite(ms) && ms > 1_500_000_000_000 && ms < 4_102_444_800_000) {
+      return formatDateLabel(new Date(ms).toISOString());
+    }
+  }
+  return "";
 }
 
 export function getSiteUpdatedLabel(custom?: string): string {

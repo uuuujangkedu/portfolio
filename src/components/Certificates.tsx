@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./styles/Certificates.css";
 import { useContent } from "../context/ContentProvider";
+import { getCertificateUploadedLabel } from "../lib/content";
 import { safeHref } from "../lib/safeUrl";
 import { MdArrowForward, MdArrowBack } from "react-icons/md";
 
@@ -47,7 +48,14 @@ const Certificates = () => {
                   </div>
                 )}
                 <div className="certs-stack-body">
-                  <span className="info-card-tag">{cert.year}</span>
+                  <div className="info-card-meta">
+                    <span className="info-card-tag">{cert.year}</span>
+                    {getCertificateUploadedLabel(cert) ? (
+                      <span className="info-card-date">
+                        Uploaded {getCertificateUploadedLabel(cert)}
+                      </span>
+                    ) : null}
+                  </div>
                   <h4>{cert.title}</h4>
                   <h5>{cert.issuer}</h5>
                   {cert.url && <em className="info-card-link">View credential ↗</em>}
