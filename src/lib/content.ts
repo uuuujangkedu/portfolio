@@ -1,5 +1,7 @@
 import fallback from "../data/content.json";
-import { supabase } from "./supabase";
+
+const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.replace(/\/$/, "");
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
 // Lists start empty in content.json, which TypeScript would infer as never[].
 export type Certificate = {
@@ -65,21 +67,32 @@ export function getSiteUpdatedLabel(custom?: string): string {
   return latestIso ? formatDateLabel(latestIso) : "";
 }
 
-// Reads the Supabase row when configured, otherwise a browser-local override,
-// otherwise the content.json bundled at build time.
+// Reads the Supabase row via lightweight REST fetch (avoiding bundling the full
+// Supabase SDK on public pages), otherwise a browser-local override, otherwise
+// the content.json bundled at build time.
 export async function loadContent(): Promise<Content> {
-  if (supabase) {
-    const { data, error } = await supabase
-      .from("site_content")
-      .select("data, updated_at")
-      .eq("id", ROW_ID)
-      .maybeSingle();
-    if (error) {
-      console.error("Supabase read failed, using bundled content:", error.message);
-    } else if (data?.data) {
-      remoteUpdatedAt =
-        typeof data.updated_at === "string" ? data.updated_at : null;
-      return data.data as Content;
+  if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+    try {
+      const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/site_content?select=data,updated_at&id=eq.${encodeURIComponent(ROW_ID)}`,
+        {
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            Accept: "application/json",
+          },
+        }
+      );
+      if (res.ok) {
+        const rows = (await res.json()) as Array<{ data?: Content; updated_at?: string }>;
+        const row = rows?.[0];
+        if (row?.data) {
+          remoteUpdatedAt = typeof row.updated_at === "string" ? row.updated_at : null;
+          return row.data;
+        }
+      }
+    } catch (err) {
+      console.error("Supabase read failed, using bundled content:", err);
     }
     remoteUpdatedAt = null;
     return fallback as Content;
@@ -90,20 +103,26 @@ export async function loadContent(): Promise<Content> {
 }
 
 export async function saveContent(next: Content): Promise<void> {
-  if (supabase) {
-    const { error } = await supabase
-      .from("site_content")
-      .upsert({ id: ROW_ID, data: next, updated_at: new Date().toISOString() });
-    if (error) throw new Error(error.message);
-    return;
+  if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+    const { supabase } = await import("./supabase");
+    if (supabase) {
+      const { error } = await supabase
+        .from("site_content")
+        .upsert({ id: ROW_ID, data: next, updated_at: new Date().toISOString() });
+      if (error) throw new Error(error.message);
+      return;
+    }
   }
   localStorage.setItem(OVERRIDE_KEY, JSON.stringify(next));
 }
 
 export async function resetContent(): Promise<Content> {
-  if (supabase) {
-    const { error } = await supabase.from("site_content").delete().eq("id", ROW_ID);
-    if (error) throw new Error(error.message);
+  if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+    const { supabase } = await import("./supabase");
+    if (supabase) {
+      const { error } = await supabase.from("site_content").delete().eq("id", ROW_ID);
+      if (error) throw new Error(error.message);
+    }
   } else {
     localStorage.removeItem(OVERRIDE_KEY);
   }
