@@ -273,8 +273,6 @@ const Lanyard = () => {
                     <img
                       src={src}
                       alt={`${firstName} ${lastName}`}
-                      width={360}
-                      height={480}
                       fetchPriority="high"
                       decoding="async"
                       draggable={false}
@@ -297,8 +295,6 @@ const Lanyard = () => {
                     <img
                       src={backSrc}
                       alt=""
-                      width={360}
-                      height={480}
                       loading="lazy"
                       decoding="async"
                       draggable={false}

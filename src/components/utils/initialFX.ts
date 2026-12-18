@@ -11,16 +11,31 @@ export function initialFX() {
   const navFade = document.querySelector(".nav-fade") as HTMLElement | null;
   if (navFade) navFade.style.opacity = "1";
 
-  let TextProps = {
+  const TextProps = {
     type: "chars,words,lines",
     linesClass: "split-h2",
     wordsClass: "split-word",
+    aria: "none",
+  } as SplitText.Vars;
+
+  const createCleanSplit = (selector: string) => {
+    const split = new SplitText(selector, TextProps);
+    document.querySelectorAll(selector).forEach((el) => {
+      el.removeAttribute("aria-label");
+      el.querySelectorAll("[aria-hidden='true']").forEach((child) => {
+        child.removeAttribute("aria-hidden");
+      });
+    });
+    return split;
   };
 
-  var landingText2 = new SplitText(".landing-h2-info", TextProps);
-  var landingText3 = new SplitText(".landing-h2-info-1", TextProps);
-  var landingText4 = new SplitText(".landing-h2-1", TextProps);
-  var landingText5 = new SplitText(".landing-h2-2", TextProps);
+  var landingText2 = createCleanSplit(".landing-h2-info");
+  var landingText3 = createCleanSplit(".landing-h2-info-1");
+  var landingText4 = createCleanSplit(".landing-h2-1");
+  var landingText5 = createCleanSplit(".landing-h2-2");
+
+  // Keep secondary rotating words hidden until LoopText animates them in.
+  gsap.set([landingText3.chars, landingText5.chars], { opacity: 0, y: 80 });
 
   LoopText(landingText2, landingText3);
   LoopText(landingText4, landingText5);

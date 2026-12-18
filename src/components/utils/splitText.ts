@@ -29,7 +29,9 @@ export default function setSplitText() {
     para.split = new SplitText(para, {
       type: "lines,words",
       linesClass: "split-line",
-    });
+      aria: "none",
+    } as SplitText.Vars);
+    para.removeAttribute("aria-label");
 
     para.anim = gsap.fromTo(
       para.split.words,
@@ -56,7 +58,9 @@ export default function setSplitText() {
     title.split = new SplitText(title, {
       type: "chars,lines",
       linesClass: "split-line",
-    });
+      aria: "none",
+    } as SplitText.Vars);
+    title.removeAttribute("aria-label");
     title.anim = gsap.fromTo(
       title.split.chars,
       { autoAlpha: 0, y: 80, rotate: 10 },
