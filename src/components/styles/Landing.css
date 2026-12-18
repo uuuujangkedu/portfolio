@@ -549,7 +549,7 @@
 }
 
 h2.landing-info-h2 {
-  color: #14b8a6;
+  color: #2dd4bf;
   font-size: clamp(26px, 7.6vw, 42px);
   width: auto;
   max-width: 100%;
@@ -557,19 +557,20 @@ h2.landing-info-h2 {
   font-family: "Geist", sans-serif;
   font-weight: 600;
   position: relative;
-}
-
-.landing-info-h2::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 120%;
-  z-index: 3;
-  pointer-events: none;
-  background-image: linear-gradient(0deg,
-      var(--backgroundColor) 40%,
-      rgba(0, 0, 0, 0) 110%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.9) 26%,
+    rgba(0, 0, 0, 0.38) 64%,
+    transparent 96%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.9) 26%,
+    rgba(0, 0, 0, 0.38) 64%,
+    transparent 96%
+  );
 }
 
 @media screen and (min-width: 500px) {
