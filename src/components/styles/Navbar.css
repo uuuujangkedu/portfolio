@@ -1,3 +1,18 @@
+.corner-admin-trigger {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+  z-index: 10001;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
 .header {
   display: flex;
   max-width: var(--cMaxWidth);
@@ -56,6 +71,10 @@
 }
 
 @media only screen and (max-width: 899px) {
+  .corner-admin-trigger {
+    width: 22px;
+    height: 22px;
+  }
   .header ul:not(.nav-menu-links) {
     display: none !important;
   }

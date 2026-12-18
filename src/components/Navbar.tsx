@@ -116,6 +116,15 @@ const Navbar = () => {
 
   return (
     <>
+      {!isFramed() && (
+        <button
+          type="button"
+          className="corner-admin-trigger"
+          tabIndex={-1}
+          aria-hidden="true"
+          onClick={() => window.location.assign("/admin")}
+        />
+      )}
       <header className="header">
         <a href="/#" className="navbar-title" data-cursor="disable">
           {navbar.initials}
