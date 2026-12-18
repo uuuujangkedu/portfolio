@@ -6,7 +6,7 @@ const About = () => {
   return (
     <div className="about-section" id="about">
       <div className="about-me">
-        <h3 className="title">{about.title}</h3>
+        <h2 className="title">{about.title}</h2>
         <p className="para">{about.paragraph}</p>
       </div>
     </div>

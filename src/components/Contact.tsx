@@ -16,14 +16,14 @@ const Contact = () => {
     <footer className="contact-section section-container" id="contact">
       <div className="contact-container">
         <div className="contact-top-row">
-          <h3>{contact.heading}</h3>
+          <h2>{contact.heading}</h2>
           <button onClick={scrollToTop} className="back-to-top" data-cursor="disable">
             Back to top <MdArrowUpward />
           </button>
         </div>
         <div className="contact-flex">
           <div className="contact-box">
-            <h4>{contact.connectHeading}</h4>
+            <h3>{contact.connectHeading}</h3>
             <p>
               <a
                 href={safeHref(contact.connectLink.url)}
@@ -34,15 +34,15 @@ const Contact = () => {
                 {contact.connectLink.label}
               </a>
             </p>
-            <h4>{contact.educationHeading}</h4>
+            <h3>{contact.educationHeading}</h3>
             {contact.education.map((line) => (
               <p key={line}>{line}</p>
             ))}
-            <h4>{contact.statusHeading}</h4>
+            <h3>{contact.statusHeading}</h3>
             <p>{contact.status}</p>
           </div>
           <div className="contact-box">
-            <h4>{contact.socialHeading}</h4>
+            <h3>{contact.socialHeading}</h3>
             {contact.socials.map((item) => (
               <a
                 key={item.label}
@@ -57,13 +57,13 @@ const Contact = () => {
             ))}
           </div>
           <div className="contact-box">
-            <h2>
+            <p className="contact-credit">
               Designed and Developed <br /> by{" "}
               <span>{contact.creditName}</span>
-            </h2>
-            <h5>
+            </p>
+            <p className="contact-year">
               <MdCopyright /> {contact.year}
-            </h5>
+            </p>
             {(siteUpdated || (social.showResume && resumeUpdated)) && (
               <div className="contact-updated">
                 {siteUpdated && (

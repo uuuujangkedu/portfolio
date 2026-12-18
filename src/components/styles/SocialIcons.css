@@ -56,7 +56,7 @@
   font-size: 15px;
   line-height: 15px;
   font-weight: 600;
-  color: #5e5e5e;
+  color: #b8c2cc;
   cursor: pointer;
   transition: 0.5s;
   transform-origin: left bottom;
@@ -79,7 +79,7 @@
     line-height: 1;
     letter-spacing: 0.4px;
     font-variant-numeric: tabular-nums;
-    color: rgba(234, 229, 236, 0.42);
+    color: rgba(234, 229, 236, 0.74);
     pointer-events: none;
     white-space: nowrap;
   }

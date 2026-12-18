@@ -5,12 +5,13 @@ import {
   useEffect,
   useState,
 } from "react";
+import fallback from "../data/content.json";
 import { loadContent, type Content } from "../lib/content";
 
 const ContentContext = createContext<Content | null>(null);
 
 export const ContentProvider = ({ children }: PropsWithChildren) => {
-  const [content, setContent] = useState<Content | null>(null);
+  const [content, setContent] = useState<Content>(fallback as Content);
 
   useEffect(() => {
     let alive = true;
@@ -39,8 +40,6 @@ export const ContentProvider = ({ children }: PropsWithChildren) => {
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
   }, []);
-
-  if (!content) return null;
 
   return (
     <ContentContext.Provider value={content}>{children}</ContentContext.Provider>

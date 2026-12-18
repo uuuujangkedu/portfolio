@@ -18,10 +18,10 @@ const Career = () => {
             <div className="career-info-box" key={job.company + job.period}>
               <div className="career-info-in">
                 <div className="career-role">
-                  <h4>{job.role}</h4>
-                  <h5>{job.company}</h5>
+                  <h3>{job.role}</h3>
+                  <p className="career-company">{job.company}</p>
                 </div>
-                <h3>{job.period}</h3>
+                <span className="career-period">{job.period}</span>
               </div>
               <p>{job.description}</p>
             </div>

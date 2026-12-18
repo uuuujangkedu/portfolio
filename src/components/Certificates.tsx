@@ -56,8 +56,8 @@ const Certificates = () => {
                       </span>
                     ) : null}
                   </div>
-                  <h4>{cert.title}</h4>
-                  <h5>{cert.issuer}</h5>
+                  <h3>{cert.title}</h3>
+                  <p className="certs-issuer">{cert.issuer}</p>
                   {cert.url && <em className="info-card-link">View credential ↗</em>}
                 </div>
               </div>

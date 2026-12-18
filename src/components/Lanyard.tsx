@@ -275,6 +275,7 @@ const Lanyard = () => {
                       alt={`${firstName} ${lastName}`}
                       width={360}
                       height={480}
+                      fetchPriority="high"
                       decoding="async"
                       draggable={false}
                       onError={() => setBroken(true)}

@@ -68,7 +68,7 @@
   line-height: 1;
   margin: 0;
   font-weight: 600;
-  opacity: 0.3;
+  opacity: 0.65;
 }
 
 .carousel-details {
@@ -99,7 +99,7 @@
 .carousel-tools .tools-label {
   font-size: 14px;
   font-weight: 400;
-  opacity: 0.6;
+  opacity: 0.82;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -157,27 +157,39 @@
 .carousel-dots {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 4px;
   margin-top: 35px;
 }
 
 .carousel-dot {
-  width: 10px;
-  height: 10px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 0;
   background: transparent;
   cursor: pointer;
-  transition: all 0.3s ease;
   padding: 0;
 }
 
-.carousel-dot:hover {
-  border-color: var(--accentColor);
-  background: rgba(94, 234, 212, 0.2);
+.carousel-dot::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: transparent;
+  transition: all 0.3s ease;
 }
 
-.carousel-dot-active {
+.carousel-dot:hover::after {
+  border-color: var(--accentColor);
+  background: rgba(94, 234, 212, 0.25);
+}
+
+.carousel-dot-active::after {
   background: var(--accentColor);
   border-color: var(--accentColor);
 }

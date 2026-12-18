@@ -13,8 +13,8 @@ const CertCard = ({ cert }: { cert: Certificate }) => {
           <span className="info-card-tag">{cert.year}</span>
           {uploaded ? <span className="info-card-date">Uploaded {uploaded}</span> : null}
         </div>
-        <h4>{cert.title}</h4>
-        <h5>{cert.issuer}</h5>
+        <h2>{cert.title}</h2>
+        <p className="info-card-sub">{cert.issuer}</p>
         {href ? <em className="info-card-link">View credential ↗</em> : null}
       </div>
     </>

@@ -52,7 +52,7 @@
   box-shadow: 0 16px 36px rgb(0 0 0 / 0.4);
 }
 
-.skill-card h4 {
+.skill-card h3 {
   margin: 0;
   font-size: 20px;
   font-weight: 500;
@@ -71,7 +71,7 @@
 
 .skill-card p {
   margin: 4px 0 0;
-  color: #9fb0c3;
+  color: #b5c4d6;
   font-size: 14px;
   line-height: 1.5;
 }

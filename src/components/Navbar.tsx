@@ -49,11 +49,9 @@ const Navbar = () => {
     });
 
     smoother.scrollTop(0);
-    smoother.paused(true);
+    smoother.paused(false);
 
-    // The admin preview frame skips the loader, so the entrance FX has to be
-    // started here — right after the smoother exists — or it targets nothing.
-    if (isFramed() && !fxStarted.current) {
+    if (!fxStarted.current) {
       fxStarted.current = true;
       import("./utils/initialFX").then((module) => module.initialFX());
     }

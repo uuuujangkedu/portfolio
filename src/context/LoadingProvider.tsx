@@ -1,6 +1,4 @@
 import { createContext, PropsWithChildren, useContext, useState } from "react";
-import Loading from "../components/Loading";
-import { isFramed } from "../lib/embed";
 
 interface LoadingType {
   isLoading: boolean;
@@ -11,12 +9,10 @@ interface LoadingType {
 export const LoadingContext = createContext<LoadingType | null>(null);
 
 export const LoadingProvider = ({ children }: PropsWithChildren) => {
-  // Inside the admin preview frame the loader is skipped: it would hide the
-  // page for seconds and keep the smoother paused. Navbar runs the entrance FX
-  // instead, once it has created the smoother.
-  const [embedded] = useState(isFramed);
-  const [isLoading, setIsLoading] = useState(!embedded);
-  const [loading, setLoading] = useState(0);
+  // Render the hero immediately instead of blocking first paint behind a
+  // full-screen splash overlay; 3D assets load progressively in the background.
+  const [isLoading, setIsLoading] = useState(false);
+  const [, setLoading] = useState(100);
 
   const value = {
     isLoading,
@@ -26,8 +22,7 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
 
   return (
     <LoadingContext.Provider value={value as LoadingType}>
-      {isLoading && <Loading percent={loading} />}
-      <main className="main-body">{children}</main>
+      <div className="main-body">{children}</div>
     </LoadingContext.Provider>
   );
 };

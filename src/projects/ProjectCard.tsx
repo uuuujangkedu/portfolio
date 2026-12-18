@@ -11,8 +11,8 @@ const ProjectCard = ({ project }: { project: Project }) => {
       <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
       <div className="info-card-body">
         <span className="info-card-tag">{project.category}</span>
-        <h4>{project.title}</h4>
-        <h5>{project.tools}</h5>
+        <h2>{project.title}</h2>
+        <p className="info-card-sub">{project.tools}</p>
         {href ? <em className="info-card-link">View project ↗</em> : null}
       </div>
     </>

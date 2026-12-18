@@ -16,7 +16,7 @@ const Skills = () => {
       <div className="skills-grid">
         {skills.items.map((skill, index) => (
           <div className="skill-card" key={index}>
-            <h4>{skill.name}</h4>
+            <h3>{skill.name}</h3>
             <span className="skill-level">{skill.level}</span>
             {skill.description ? <p>{skill.description}</p> : null}
           </div>
