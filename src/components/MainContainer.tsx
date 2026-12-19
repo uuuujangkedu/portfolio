@@ -1,4 +1,4 @@
-import { lazy, PropsWithChildren, Suspense, useEffect, useState } from "react";
+import { useEffect } from "react";
 import About from "./About";
 import Career from "./Career";
 import Certificates from "./Certificates";
@@ -8,49 +8,43 @@ import Cursor from "./Cursor";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
+import TechStack from "./TechStack";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import setSplitText from "./utils/splitText";
+import { setAllTimeline, setLandingTimeline } from "./utils/GsapScroll";
 
-const TechStack = lazy(() => import("./TechStack"));
-
-const MainContainer = ({ children }: PropsWithChildren) => {
-  const [isDesktopView, setIsDesktopView] = useState<boolean>(
-    window.innerWidth > 1024
-  );
+const MainContainer = () => {
+  useEffect(() => {
+    // Navbar (a child) creates the ScrollSmoother first, so triggers bind to it.
+    setLandingTimeline();
+    setAllTimeline();
+  }, []);
 
   useEffect(() => {
-    const resizeHandler = () => {
-      setSplitText();
-      setIsDesktopView(window.innerWidth > 1024);
-    };
+    const resizeHandler = () => setSplitText();
     resizeHandler();
     window.addEventListener("resize", resizeHandler);
-    return () => {
-      window.removeEventListener("resize", resizeHandler);
-    };
-  }, [isDesktopView]);
+    return () => window.removeEventListener("resize", resizeHandler);
+  }, []);
 
   return (
     <div className="container-main">
       <Cursor />
       <Navbar />
       <SocialIcons />
-      {isDesktopView && children}
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <div className="container-main">
             <main>
-              <Landing>{!isDesktopView && children}</Landing>
+              <Landing />
               <About />
               <WhatIDo />
               <Career />
               <Work />
               <Certificates />
               <Skills />
-              <Suspense fallback={<div>Loading....</div>}>
-                <TechStack />
-              </Suspense>
+              <TechStack />
             </main>
             <Contact />
           </div>

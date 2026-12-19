@@ -31,12 +31,6 @@ export default defineConfig({
           ) {
             return "vendor-react";
           }
-          if (
-            normalized.includes("/node_modules/three/") ||
-            normalized.includes("/node_modules/three-stdlib/")
-          ) {
-            return "vendor-three";
-          }
           if (normalized.includes("/node_modules/gsap/")) {
             return "vendor-gsap";
           }

@@ -1,9 +1,9 @@
-import { PropsWithChildren } from "react";
 import { useContent } from "../context/ContentProvider";
+import HeroPhoto from "./HeroPhoto";
 import Lanyard from "./Lanyard";
 import "./styles/Landing.css";
 
-const Landing = ({ children }: PropsWithChildren) => {
+const Landing = () => {
   const { greeting, firstName, lastName, roleIntro, rolePrimary, roleSecondary } =
     useContent().landing;
 
@@ -11,6 +11,7 @@ const Landing = ({ children }: PropsWithChildren) => {
     <>
       <div className="landing-section" id="landingDiv">
         <div className="landing-container">
+          <HeroPhoto />
           <Lanyard />
           <div className="landing-intro">
             <h2>{greeting}</h2>
@@ -32,7 +33,6 @@ const Landing = ({ children }: PropsWithChildren) => {
             </h2>
           </div>
         </div>
-        {children}
       </div>
     </>
   );

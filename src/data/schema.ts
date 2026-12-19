@@ -45,6 +45,12 @@ export const sections: Section[] = [
       { key: "roleIntro", label: "Baris peran", type: "text" },
       { key: "rolePrimary", label: "Kata peran A", type: "text" },
       { key: "roleSecondary", label: "Kata peran B", type: "text" },
+      {
+        key: "heroPhoto",
+        label: "Foto hero (tengah halaman depan)",
+        type: "image",
+        note: "Kosongkan untuk memakai foto depan Lanyard. Foto potret (tegak) paling pas.",
+      },
     ],
   },
   {
